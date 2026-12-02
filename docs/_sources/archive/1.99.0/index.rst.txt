@@ -1,2 +1,2 @@
-py-pure-client 1.86.0
+py-pure-client 1.99.0
 ---------------------

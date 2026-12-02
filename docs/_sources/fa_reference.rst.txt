@@ -12797,3 +12797,4777 @@ WorkloadResponse
    :undoc-members: True
    :model-hide-paramlist: False
    :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
+
+Examples
+--------
+.. _Instantiating a FlashArray Client:
+
+Instantiating a FlashArray Client
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+All of the examples on this page assume that you have instantiated a client object in this way and
+also have these imports. Different methods of authentication are discussed in :doc:`quick_start`.
+
+.. code-block:: python
+
+    import pypureclient
+    from pypureclient import flasharray
+
+    try:
+        # login to the array with your API_TOKEN
+        client = flasharray.Client(target='10.255.9.28', api_token=API_TOKEN)
+    except pypureclient.exceptions.PureError as e:
+        print("Exception when logging in to the array: %s\n" % e)
+
+Common Fields
+~~~~~~~~~~~~~
+
+ids, names
+''''''''''
+
+Instead of getting all things, you can just get values for specific items.
+
+.. code-block:: python
+
+    # list a subset of volumes by name
+    res = client.get_volumes(names=['vol1'])
+
+If you know the id of the object (``vol1`` in this case) you can use ``ids`` instead of ``names``
+
+.. code-block:: python
+
+    # list a subset of volumes by id
+    res = client.get_volumes(ids=['0f2e2884-9486-c6c2-438c-f50418f2aac3'])
+
+There are a number of other fields that follow the same logic such as ``volume_names`` and ``volume_ids``. The usage
+will be the same and in these cases the object is clearly referenced by the field name.
+
+filter
+''''''
+
+Check :doc:`quick_start` for more information
+
+sort
+''''
+
+You can sort on a given field. By default it is in increasing order.
+
+.. code-block:: python
+
+    # list volumes and sort by provisioned
+    res = client.get_volumes(sort="provisioned")
+    print(res)
+    if type(res) == pypureclient.responses.ValidResponse:
+        print(list(res.items))
+
+If you would like descending order, insert a ``-`` after the field.
+
+.. code-block:: python
+
+    # list volumes and sort by provisioned in descendant order
+    res = client.get_volumes(sort="provisioned-")
+    print(res)
+    if type(res) == pypureclient.responses.ValidResponse:
+        print(list(res.items))
+
+For nested fields, use a ``.``
+
+.. code-block:: python
+
+    # list and sort by group name in descendant order
+    res = client.get_volumes_protection_groups(sort="group.name-")
+    print(res)
+    if type(res) == pypureclient.responses.ValidResponse:
+        print(list(res.items))
+
+offset, limit, continuation_token
+'''''''''''''''''''''''''''''''''
+
+Use ``offset`` to ignore the first couple items from the collection.
+
+.. code-block:: python
+
+    res = client.get_volumes(offset=3)
+    print(res)
+    if type(res) == pypureclient.responses.ValidResponse:
+        print(list(res.items))
+
+Use ``limit`` to limit the number of results.
+
+.. code-block:: python
+
+    # list first five volumes and sort by provisioned in descendant order
+    res = client.get_volumes(limit=5, sort="provisioned-")
+    print(res)
+    if type(res) == pypureclient.responses.ValidResponse:
+        print(list(res.items))
+
+You can see that ``res`` will contain a ``continuation_token`` field. You can use this to print out the rest of the results.
+
+.. code-block:: python
+
+    # list all remaining volumes using continuation token from above
+    res = client.get_volumes(continuation_token=res.continuation_token)
+    print(res)
+    if type(res) == pypureclient.responses.ValidResponse:
+        print(list(res.items))
+
+total_only
+''''''''''
+
+If you don't want the individual results, you can use ``total_only``.
+
+.. code-block:: python
+
+    # total instantaneous performance across 2 volumes
+    res = client.get_volumes_performance(names=['vol1', 'vol2'], total_only=True)
+    print(res)
+    if type(res) == pypureclient.responses.ValidResponse:
+        print(list(res.items))
+
+context_names
+'''''''''''''
+
+Use `context_names` if you want to perform an operation on a different execution context. The execution context must
+reference an array or arrays in the same fleet. If not specified, it defaults to the name of the array that received
+this request. If the request is anything other than a GET request, the `context_names` must be an array of size one,
+for example:
+
+.. code-block:: python
+
+    # create a volume with the name "myvol" on the FlashArray "other-fa"
+    res = client.post_volumes(names=["myvol"], context_names=["other-fa"])
+    print(res)
+    if type(res) == pypureclient.responses.ValidResponse:
+        print(list(res.items))
+
+If the request is a GET request, `context_names` may contain multiple elements. This will execute the request on all
+specified contexts and return the merged response. For example:
+
+.. code-block:: python
+
+    # list volumes on the FlashArrays "other-fa" and "another-fa"
+    res = client.get_volumes(context_names=["other-fa", "another-fa"])
+    print(res)
+    if type(res) == pypureclient.responses.ValidResponse:
+        print(list(res.items))
+
+Other parameters provided with the request, such as names of volumes or snapshots, are resolved relative to the
+provided *execution context*.
+
+allow_errors
+''''''''''''
+
+Use `allow_errors` if you want to allow errors in the response, along the results. This can only occur when the
+*execution context* consists of multiple arrays and executing the operation on one of the arrays fails.
+
+If set to *true*, the API will allow the operation to continue even if there are errors. Any errors will be returned
+in the errors field of the response. If set to *false*, the operation will fail if there are any errors.
+
+.. code-block:: python
+
+    # list volumes on the FlashArrays "other-fa" and "another-fa" and allow errors
+    res = client.get_volumes(context_names=["other-fa", "another-fa"], allow_errors=True)
+    print(res)
+    if type(res) == pypureclient.responses.ValidResponse:
+        print(list(res.items))
+
+APIClientsApi
+~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_api_clients
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_api_clients.py
+    :language: python
+
+get_api_clients
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_api_clients.py
+    :language: python
+
+patch_api_clients
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_api_clients.py
+    :language: python
+
+post_api_clients
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_api_clients.py
+    :language: python
+
+ActiveDirectoryApi
+~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_active_directory
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_active_directory.py
+    :language: python
+
+get_active_directory
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_active_directory.py
+    :language: python
+
+patch_active_directory
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_active_directory.py
+    :language: python
+
+post_active_directory
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_active_directory.py
+    :language: python
+
+get_active_directory_test
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_active_directory_test.py
+    :language: python
+
+patch_active_directory_test
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_active_directory_test.py
+    :language: python
+
+AdministratorsApi
+~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_admins_api_tokens
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_admins_api_tokens.py
+    :language: python
+
+get_admins_api_tokens
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_admins_api_tokens.py
+    :language: python
+
+post_admins_api_tokens
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_admins_api_tokens.py
+    :language: python
+
+delete_admins_cache
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_admins_cache.py
+    :language: python
+
+get_admins_cache
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_admins_cache.py
+    :language: python
+
+put_admins_cache
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/put_admins_cache.py
+    :language: python
+
+delete_admins
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_admins.py
+    :language: python
+
+get_admins
+''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_admins.py
+    :language: python
+
+patch_admins
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_admins.py
+    :language: python
+
+delete_admins_policies_management_access
+''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_admins_policies_management_access.py
+    :language: python
+
+get_admins_policies_management_access
+'''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_admins_policies_management_access.py
+    :language: python
+
+post_admins_policies_management_access
+''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_admins_policies_management_access.py
+    :language: python
+
+post_admins
+'''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_admins.py
+    :language: python
+
+get_admins_settings
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_admins_settings.py
+    :language: python
+
+patch_admins_settings
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_admins_settings.py
+    :language: python
+
+AlertWatchersApi
+~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_alert_watchers
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_alert_watchers.py
+    :language: python
+
+get_alert_watchers
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_alert_watchers.py
+    :language: python
+
+patch_alert_watchers
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_alert_watchers.py
+    :language: python
+
+post_alert_watchers
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_alert_watchers.py
+    :language: python
+
+get_alert_watchers_test
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_alert_watchers_test.py
+    :language: python
+
+AlertsApi
+~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_alerts_events
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_alerts_events.py
+    :language: python
+
+get_alerts
+''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_alerts.py
+    :language: python
+
+patch_alerts
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_alerts.py
+    :language: python
+
+get_alerts_rules_catalog
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_alerts_rules_catalog.py
+    :language: python
+
+delete_alerts_rules
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_alerts_rules.py
+    :language: python
+
+get_alerts_rules
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_alerts_rules.py
+    :language: python
+
+patch_alerts_rules
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_alerts_rules.py
+    :language: python
+
+post_alerts_rules
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_alerts_rules.py
+    :language: python
+
+AntivirusApi
+~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_antivirus_targets
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_antivirus_targets.py
+    :language: python
+
+delete_antivirus_targets_icap
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_antivirus_targets_icap.py
+    :language: python
+
+get_antivirus_targets_icap
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_antivirus_targets_icap.py
+    :language: python
+
+patch_antivirus_targets_icap
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_antivirus_targets_icap.py
+    :language: python
+
+post_antivirus_targets_icap
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_antivirus_targets_icap.py
+    :language: python
+
+delete_antivirus_targets_icap_scanners
+''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_antivirus_targets_icap_scanners.py
+    :language: python
+
+get_antivirus_targets_icap_scanners
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_antivirus_targets_icap_scanners.py
+    :language: python
+
+patch_antivirus_targets_icap_scanners
+'''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_antivirus_targets_icap_scanners.py
+    :language: python
+
+post_antivirus_targets_icap_scanners
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_antivirus_targets_icap_scanners.py
+    :language: python
+
+AppsApi
+~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_apps
+''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_apps.py
+    :language: python
+
+get_apps_nodes
+''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_apps_nodes.py
+    :language: python
+
+patch_apps
+''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_apps.py
+    :language: python
+
+ArrayConnectionsApi
+~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_array_connections_connection_key
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_array_connections_connection_key.py
+    :language: python
+
+post_array_connections_connection_keys
+''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_array_connections_connection_keys.py
+    :language: python
+
+delete_array_connections
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_array_connections.py
+    :language: python
+
+get_array_connections
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_array_connections.py
+    :language: python
+
+patch_array_connections
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_array_connections.py
+    :language: python
+
+get_array_connections_path
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_array_connections_path.py
+    :language: python
+
+post_array_connections
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_array_connections.py
+    :language: python
+
+ArraysApi
+~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_arrays_cache
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_arrays_cache.py
+    :language: python
+
+get_arrays_cloud_capacity
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_arrays_cloud_capacity.py
+    :language: python
+
+patch_arrays_cloud_capacity
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_arrays_cloud_capacity.py
+    :language: python
+
+get_arrays_cloud_capacity_supported_steps
+'''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_arrays_cloud_capacity_supported_steps.py
+    :language: python
+
+get_arrays_cloud_config
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_arrays_cloud_config.py
+    :language: python
+
+patch_arrays_cloud_config
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_arrays_cloud_config.py
+    :language: python
+
+get_arrays_cloud_config_supported_configs
+'''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_arrays_cloud_config_supported_configs.py
+    :language: python
+
+put_arrays_cloud_provider_tags_batch
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/put_arrays_cloud_provider_tags_batch.py
+    :language: python
+
+delete_arrays_cloud_provider_tags
+'''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_arrays_cloud_provider_tags.py
+    :language: python
+
+get_arrays_cloud_provider_tags
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_arrays_cloud_provider_tags.py
+    :language: python
+
+delete_arrays
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_arrays.py
+    :language: python
+
+delete_arrays_erasures
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_arrays_erasures.py
+    :language: python
+
+get_arrays_erasures
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_arrays_erasures.py
+    :language: python
+
+patch_arrays_erasures
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_arrays_erasures.py
+    :language: python
+
+post_arrays_erasures
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_arrays_erasures.py
+    :language: python
+
+get_arrays_eula
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_arrays_eula.py
+    :language: python
+
+patch_arrays_eula
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_arrays_eula.py
+    :language: python
+
+delete_arrays_factory_reset_token
+'''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_arrays_factory_reset_token.py
+    :language: python
+
+get_arrays_factory_reset_token
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_arrays_factory_reset_token.py
+    :language: python
+
+post_arrays_factory_reset_token
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_arrays_factory_reset_token.py
+    :language: python
+
+get_arrays
+''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_arrays.py
+    :language: python
+
+get_arrays_ntp_test
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_arrays_ntp_test.py
+    :language: python
+
+patch_arrays
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_arrays.py
+    :language: python
+
+get_arrays_performance_by_link
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_arrays_performance_by_link.py
+    :language: python
+
+get_arrays_performance
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_arrays_performance.py
+    :language: python
+
+get_arrays_space
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_arrays_space.py
+    :language: python
+
+put_arrays_tags
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/put_arrays_tags.py
+    :language: python
+
+delete_arrays_tags
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_arrays_tags.py
+    :language: python
+
+get_arrays_tags
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_arrays_tags.py
+    :language: python
+
+AuditsApi
+~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_audits
+''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_audits.py
+    :language: python
+
+AuthorizationApi
+~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+BucketsApi
+~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_buckets
+''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_buckets.py
+    :language: python
+
+get_buckets
+'''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_buckets.py
+    :language: python
+
+patch_buckets
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_buckets.py
+    :language: python
+
+get_buckets_performance
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_buckets_performance.py
+    :language: python
+
+post_buckets
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_buckets.py
+    :language: python
+
+get_buckets_space
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_buckets_space.py
+    :language: python
+
+CertificateGroupsApi
+~~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_certificate_groups_certificates
+''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_certificate_groups_certificates.py
+    :language: python
+
+get_certificate_groups_certificates
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_certificate_groups_certificates.py
+    :language: python
+
+post_certificate_groups_certificates
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_certificate_groups_certificates.py
+    :language: python
+
+delete_certificate_groups
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_certificate_groups.py
+    :language: python
+
+get_certificate_groups
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_certificate_groups.py
+    :language: python
+
+post_certificate_groups
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_certificate_groups.py
+    :language: python
+
+get_certificate_groups_uses
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_certificate_groups_uses.py
+    :language: python
+
+CertificatesApi
+~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_certificates_certificate_groups
+''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_certificates_certificate_groups.py
+    :language: python
+
+get_certificates_certificate_groups
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_certificates_certificate_groups.py
+    :language: python
+
+post_certificates_certificate_groups
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_certificates_certificate_groups.py
+    :language: python
+
+post_certificates_certificate_signing_requests
+''''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_certificates_certificate_signing_requests.py
+    :language: python
+
+delete_certificates
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_certificates.py
+    :language: python
+
+get_certificates
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_certificates.py
+    :language: python
+
+patch_certificates
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_certificates.py
+    :language: python
+
+post_certificates
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_certificates.py
+    :language: python
+
+get_certificates_uses
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_certificates_uses.py
+    :language: python
+
+ConnectionsApi
+~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_connections
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_connections.py
+    :language: python
+
+get_connections
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_connections.py
+    :language: python
+
+post_connections
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_connections.py
+    :language: python
+
+ContainerDefaultProtectionsApi
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_container_default_protections
+'''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_container_default_protections.py
+    :language: python
+
+patch_container_default_protections
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_container_default_protections.py
+    :language: python
+
+ControllersApi
+~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_controllers
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_controllers.py
+    :language: python
+
+DNSApi
+~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_dns
+''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_dns.py
+    :language: python
+
+get_dns
+'''''''
+
+.. literalinclude:: source/examples/FA2.59/get_dns.py
+    :language: python
+
+patch_dns
+'''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_dns.py
+    :language: python
+
+post_dns
+''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_dns.py
+    :language: python
+
+DataSealingKeysApi
+~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_data_sealing_keys
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_data_sealing_keys.py
+    :language: python
+
+patch_data_sealing_keys
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_data_sealing_keys.py
+    :language: python
+
+post_data_sealing_keys
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_data_sealing_keys.py
+    :language: python
+
+post_data_sealing_keys_revoke
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_data_sealing_keys_revoke.py
+    :language: python
+
+post_data_sealing_keys_rotate
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_data_sealing_keys_rotate.py
+    :language: python
+
+get_data_sealing_keys_test
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_data_sealing_keys_test.py
+    :language: python
+
+DirectoriesApi
+~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_directories
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directories.py
+    :language: python
+
+get_directories
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories.py
+    :language: python
+
+get_directories_groups
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_groups.py
+    :language: python
+
+post_directories_locks_nlm_reclamations
+'''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directories_locks_nlm_reclamations.py
+    :language: python
+
+patch_directories
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_directories.py
+    :language: python
+
+get_directories_performance_by_array
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_performance_by_array.py
+    :language: python
+
+get_directories_performance
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_performance.py
+    :language: python
+
+delete_directories_policies_antivirus
+'''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directories_policies_antivirus.py
+    :language: python
+
+get_directories_policies_antivirus
+''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_policies_antivirus.py
+    :language: python
+
+post_directories_policies_antivirus
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directories_policies_antivirus.py
+    :language: python
+
+delete_directories_policies_audit_file
+''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directories_policies_audit_file.py
+    :language: python
+
+get_directories_policies_audit_file
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_policies_audit_file.py
+    :language: python
+
+post_directories_policies_audit_file
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directories_policies_audit_file.py
+    :language: python
+
+delete_directories_policies_autodir
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directories_policies_autodir.py
+    :language: python
+
+get_directories_policies_autodir
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_policies_autodir.py
+    :language: python
+
+post_directories_policies_autodir
+'''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directories_policies_autodir.py
+    :language: python
+
+get_directories_policies
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_policies.py
+    :language: python
+
+delete_directories_policies_nfs
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directories_policies_nfs.py
+    :language: python
+
+get_directories_policies_nfs
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_policies_nfs.py
+    :language: python
+
+post_directories_policies_nfs
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directories_policies_nfs.py
+    :language: python
+
+delete_directories_policies_qos
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directories_policies_qos.py
+    :language: python
+
+get_directories_policies_qos
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_policies_qos.py
+    :language: python
+
+post_directories_policies_qos
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directories_policies_qos.py
+    :language: python
+
+delete_directories_policies_quota
+'''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directories_policies_quota.py
+    :language: python
+
+get_directories_policies_quota
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_policies_quota.py
+    :language: python
+
+post_directories_policies_quota
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directories_policies_quota.py
+    :language: python
+
+delete_directories_policies_smb
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directories_policies_smb.py
+    :language: python
+
+get_directories_policies_smb
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_policies_smb.py
+    :language: python
+
+post_directories_policies_smb
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directories_policies_smb.py
+    :language: python
+
+delete_directories_policies_snapshot
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directories_policies_snapshot.py
+    :language: python
+
+get_directories_policies_snapshot
+'''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_policies_snapshot.py
+    :language: python
+
+post_directories_policies_snapshot
+''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directories_policies_snapshot.py
+    :language: python
+
+delete_directories_policies_user_group_quota
+''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directories_policies_user_group_quota.py
+    :language: python
+
+get_directories_policies_user_group_quota
+'''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_policies_user_group_quota.py
+    :language: python
+
+post_directories_policies_user_group_quota
+''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directories_policies_user_group_quota.py
+    :language: python
+
+post_directories
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directories.py
+    :language: python
+
+get_directories_qos
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_qos.py
+    :language: python
+
+get_directories_space
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_space.py
+    :language: python
+
+get_directories_users
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directories_users.py
+    :language: python
+
+DirectoryExportsApi
+~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_directory_exports
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directory_exports.py
+    :language: python
+
+get_directory_exports
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directory_exports.py
+    :language: python
+
+patch_directory_exports
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_directory_exports.py
+    :language: python
+
+post_directory_exports
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directory_exports.py
+    :language: python
+
+DirectoryQuotasApi
+~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_directory_quotas
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directory_quotas.py
+    :language: python
+
+DirectoryServicesApi
+~~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_directory_services
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directory_services.py
+    :language: python
+
+get_directory_services
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directory_services.py
+    :language: python
+
+delete_directory_services_local_directory_services
+''''''''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directory_services_local_directory_services.py
+    :language: python
+
+get_directory_services_local_directory_services
+'''''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directory_services_local_directory_services.py
+    :language: python
+
+patch_directory_services_local_directory_services
+'''''''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_directory_services_local_directory_services.py
+    :language: python
+
+post_directory_services_local_directory_services
+''''''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directory_services_local_directory_services.py
+    :language: python
+
+delete_directory_services_local_groups
+''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directory_services_local_groups.py
+    :language: python
+
+get_directory_services_local_groups
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directory_services_local_groups.py
+    :language: python
+
+delete_directory_services_local_groups_members
+''''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directory_services_local_groups_members.py
+    :language: python
+
+get_directory_services_local_groups_members
+'''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directory_services_local_groups_members.py
+    :language: python
+
+post_directory_services_local_groups_members
+''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directory_services_local_groups_members.py
+    :language: python
+
+patch_directory_services_local_groups
+'''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_directory_services_local_groups.py
+    :language: python
+
+post_directory_services_local_groups
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directory_services_local_groups.py
+    :language: python
+
+delete_directory_services_local_users
+'''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directory_services_local_users.py
+    :language: python
+
+get_directory_services_local_users
+''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directory_services_local_users.py
+    :language: python
+
+delete_directory_services_local_users_members
+'''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directory_services_local_users_members.py
+    :language: python
+
+get_directory_services_local_users_members
+''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directory_services_local_users_members.py
+    :language: python
+
+post_directory_services_local_users_members
+'''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directory_services_local_users_members.py
+    :language: python
+
+patch_directory_services_local_users
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_directory_services_local_users.py
+    :language: python
+
+post_directory_services_local_users
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directory_services_local_users.py
+    :language: python
+
+patch_directory_services
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_directory_services.py
+    :language: python
+
+post_directory_services
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directory_services.py
+    :language: python
+
+delete_directory_services_roles
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directory_services_roles.py
+    :language: python
+
+get_directory_services_roles
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directory_services_roles.py
+    :language: python
+
+patch_directory_services_roles
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_directory_services_roles.py
+    :language: python
+
+delete_directory_services_roles_policies_management_access
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directory_services_roles_policies_management_access.py
+    :language: python
+
+get_directory_services_roles_policies_management_access
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directory_services_roles_policies_management_access.py
+    :language: python
+
+post_directory_services_roles_policies_management_access
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directory_services_roles_policies_management_access.py
+    :language: python
+
+post_directory_services_roles
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directory_services_roles.py
+    :language: python
+
+get_directory_services_test
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directory_services_test.py
+    :language: python
+
+patch_directory_services_test
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_directory_services_test.py
+    :language: python
+
+DirectorySnapshotsApi
+~~~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_directory_snapshots
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_directory_snapshots.py
+    :language: python
+
+get_directory_snapshots
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directory_snapshots.py
+    :language: python
+
+patch_directory_snapshots
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_directory_snapshots.py
+    :language: python
+
+post_directory_snapshots
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_directory_snapshots.py
+    :language: python
+
+DrivesApi
+~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_drives
+''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_drives.py
+    :language: python
+
+patch_drives
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_drives.py
+    :language: python
+
+FileSystemsApi
+~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_file_systems
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_file_systems.py
+    :language: python
+
+get_file_systems
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_file_systems.py
+    :language: python
+
+patch_file_systems
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_file_systems.py
+    :language: python
+
+post_file_systems
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_file_systems.py
+    :language: python
+
+FilesApi
+~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_files_antivirus
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_files_antivirus.py
+    :language: python
+
+patch_files_antivirus
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_files_antivirus.py
+    :language: python
+
+post_files
+''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_files.py
+    :language: python
+
+FleetsApi
+~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_fleets
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_fleets.py
+    :language: python
+
+get_fleets_fleet_key
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_fleets_fleet_key.py
+    :language: python
+
+post_fleets_fleet_key
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_fleets_fleet_key.py
+    :language: python
+
+get_fleets
+''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_fleets.py
+    :language: python
+
+post_fleets_members_batch
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_fleets_members_batch.py
+    :language: python
+
+delete_fleets_members
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_fleets_members.py
+    :language: python
+
+get_fleets_members
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_fleets_members.py
+    :language: python
+
+post_fleets_members
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_fleets_members.py
+    :language: python
+
+patch_fleets
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_fleets.py
+    :language: python
+
+post_fleets
+'''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_fleets.py
+    :language: python
+
+HardwareApi
+~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_hardware
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_hardware.py
+    :language: python
+
+patch_hardware
+''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_hardware.py
+    :language: python
+
+HostGroupsApi
+~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_host_groups
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_host_groups.py
+    :language: python
+
+get_host_groups
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_host_groups.py
+    :language: python
+
+delete_host_groups_hosts
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_host_groups_hosts.py
+    :language: python
+
+get_host_groups_hosts
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_host_groups_hosts.py
+    :language: python
+
+post_host_groups_hosts
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_host_groups_hosts.py
+    :language: python
+
+patch_host_groups
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_host_groups.py
+    :language: python
+
+get_host_groups_performance_by_array
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_host_groups_performance_by_array.py
+    :language: python
+
+get_host_groups_performance
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_host_groups_performance.py
+    :language: python
+
+post_host_groups
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_host_groups.py
+    :language: python
+
+delete_host_groups_protection_groups
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_host_groups_protection_groups.py
+    :language: python
+
+get_host_groups_protection_groups
+'''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_host_groups_protection_groups.py
+    :language: python
+
+post_host_groups_protection_groups
+''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_host_groups_protection_groups.py
+    :language: python
+
+get_host_groups_qos
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_host_groups_qos.py
+    :language: python
+
+get_host_groups_space
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_host_groups_space.py
+    :language: python
+
+put_host_groups_tags_batch
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/put_host_groups_tags_batch.py
+    :language: python
+
+delete_host_groups_tags
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_host_groups_tags.py
+    :language: python
+
+get_host_groups_tags
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_host_groups_tags.py
+    :language: python
+
+HostsApi
+~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_hosts
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_hosts.py
+    :language: python
+
+get_hosts
+'''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_hosts.py
+    :language: python
+
+delete_hosts_host_groups
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_hosts_host_groups.py
+    :language: python
+
+get_hosts_host_groups
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_hosts_host_groups.py
+    :language: python
+
+post_hosts_host_groups
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_hosts_host_groups.py
+    :language: python
+
+patch_hosts
+'''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_hosts.py
+    :language: python
+
+get_hosts_performance_balance
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_hosts_performance_balance.py
+    :language: python
+
+get_hosts_performance_by_array
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_hosts_performance_by_array.py
+    :language: python
+
+get_hosts_performance
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_hosts_performance.py
+    :language: python
+
+post_hosts
+''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_hosts.py
+    :language: python
+
+delete_hosts_protection_groups
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_hosts_protection_groups.py
+    :language: python
+
+get_hosts_protection_groups
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_hosts_protection_groups.py
+    :language: python
+
+post_hosts_protection_groups
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_hosts_protection_groups.py
+    :language: python
+
+get_hosts_qos
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_hosts_qos.py
+    :language: python
+
+get_hosts_space
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_hosts_space.py
+    :language: python
+
+put_hosts_tags_batch
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/put_hosts_tags_batch.py
+    :language: python
+
+delete_hosts_tags
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_hosts_tags.py
+    :language: python
+
+get_hosts_tags
+''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_hosts_tags.py
+    :language: python
+
+KMIPApi
+~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_kmip
+'''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_kmip.py
+    :language: python
+
+get_kmip
+''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_kmip.py
+    :language: python
+
+patch_kmip
+''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_kmip.py
+    :language: python
+
+post_kmip
+'''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_kmip.py
+    :language: python
+
+get_kmip_test
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_kmip_test.py
+    :language: python
+
+LifecycleRulesApi
+~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_lifecycle_rules
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_lifecycle_rules.py
+    :language: python
+
+get_lifecycle_rules
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_lifecycle_rules.py
+    :language: python
+
+patch_lifecycle_rules
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_lifecycle_rules.py
+    :language: python
+
+post_lifecycle_rules
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_lifecycle_rules.py
+    :language: python
+
+LogTargetsApi
+~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_log_targets_file
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_log_targets_file.py
+    :language: python
+
+get_log_targets_file
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_log_targets_file.py
+    :language: python
+
+patch_log_targets_file
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_log_targets_file.py
+    :language: python
+
+post_log_targets_file
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_log_targets_file.py
+    :language: python
+
+get_log_targets
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_log_targets.py
+    :language: python
+
+delete_log_targets_syslog
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_log_targets_syslog.py
+    :language: python
+
+get_log_targets_syslog
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_log_targets_syslog.py
+    :language: python
+
+patch_log_targets_syslog
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_log_targets_syslog.py
+    :language: python
+
+post_log_targets_syslog
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_log_targets_syslog.py
+    :language: python
+
+get_log_targets_syslog_settings
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_log_targets_syslog_settings.py
+    :language: python
+
+patch_log_targets_syslog_settings
+'''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_log_targets_syslog_settings.py
+    :language: python
+
+get_log_targets_syslog_test
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_log_targets_syslog_test.py
+    :language: python
+
+MaintenanceWindowsApi
+~~~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_maintenance_windows
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_maintenance_windows.py
+    :language: python
+
+get_maintenance_windows
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_maintenance_windows.py
+    :language: python
+
+post_maintenance_windows
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_maintenance_windows.py
+    :language: python
+
+NetworkInterfacesApi
+~~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_network_interfaces
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_network_interfaces.py
+    :language: python
+
+get_network_interfaces
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_network_interfaces.py
+    :language: python
+
+get_network_interfaces_neighbors
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_network_interfaces_neighbors.py
+    :language: python
+
+patch_network_interfaces
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_network_interfaces.py
+    :language: python
+
+get_network_interfaces_performance
+''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_network_interfaces_performance.py
+    :language: python
+
+get_network_interfaces_port_details
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_network_interfaces_port_details.py
+    :language: python
+
+post_network_interfaces
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_network_interfaces.py
+    :language: python
+
+ObjectStoreAccessKeysApi
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_object_store_access_keys
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_object_store_access_keys.py
+    :language: python
+
+get_object_store_access_keys
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_object_store_access_keys.py
+    :language: python
+
+patch_object_store_access_keys
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_object_store_access_keys.py
+    :language: python
+
+post_object_store_access_keys
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_object_store_access_keys.py
+    :language: python
+
+ObjectStoreAccountsApi
+~~~~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_object_store_accounts
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_object_store_accounts.py
+    :language: python
+
+get_object_store_accounts
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_object_store_accounts.py
+    :language: python
+
+post_object_store_accounts
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_object_store_accounts.py
+    :language: python
+
+get_object_store_accounts_space
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_object_store_accounts_space.py
+    :language: python
+
+ObjectStoreUsersApi
+~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_object_store_users
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_object_store_users.py
+    :language: python
+
+get_object_store_users
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_object_store_users.py
+    :language: python
+
+delete_object_store_users_policies_object_store_access
+''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_object_store_users_policies_object_store_access.py
+    :language: python
+
+get_object_store_users_policies_object_store_access
+'''''''''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_object_store_users_policies_object_store_access.py
+    :language: python
+
+post_object_store_users_policies_object_store_access
+''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_object_store_users_policies_object_store_access.py
+    :language: python
+
+post_object_store_users
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_object_store_users.py
+    :language: python
+
+ObjectStoreVirtualHostsApi
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_object_store_virtual_hosts
+'''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_object_store_virtual_hosts.py
+    :language: python
+
+get_object_store_virtual_hosts
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_object_store_virtual_hosts.py
+    :language: python
+
+post_object_store_virtual_hosts
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_object_store_virtual_hosts.py
+    :language: python
+
+OffloadsApi
+~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_offloads
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_offloads.py
+    :language: python
+
+get_offloads
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_offloads.py
+    :language: python
+
+patch_offloads
+''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_offloads.py
+    :language: python
+
+post_offloads
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_offloads.py
+    :language: python
+
+PodReplicaLinksApi
+~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_pod_replica_links
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_pod_replica_links.py
+    :language: python
+
+get_pod_replica_links
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_pod_replica_links.py
+    :language: python
+
+get_pod_replica_links_lag
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_pod_replica_links_lag.py
+    :language: python
+
+get_pod_replica_links_mappings_policies
+'''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_pod_replica_links_mappings_policies.py
+    :language: python
+
+patch_pod_replica_links_mappings_policies
+'''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_pod_replica_links_mappings_policies.py
+    :language: python
+
+patch_pod_replica_links
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_pod_replica_links.py
+    :language: python
+
+get_pod_replica_links_performance_replication_by_array
+''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_pod_replica_links_performance_replication_by_array.py
+    :language: python
+
+get_pod_replica_links_performance_replication
+'''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_pod_replica_links_performance_replication.py
+    :language: python
+
+post_pod_replica_links
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_pod_replica_links.py
+    :language: python
+
+PodsApi
+~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_pods_arrays
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_pods_arrays.py
+    :language: python
+
+get_pods_arrays
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_pods_arrays.py
+    :language: python
+
+post_pods_arrays
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_pods_arrays.py
+    :language: python
+
+delete_pods
+'''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_pods.py
+    :language: python
+
+get_pods
+''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_pods.py
+    :language: python
+
+delete_pods_members
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_pods_members.py
+    :language: python
+
+get_pods_members
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_pods_members.py
+    :language: python
+
+post_pods_members
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_pods_members.py
+    :language: python
+
+patch_pods
+''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_pods.py
+    :language: python
+
+get_pods_performance_by_array
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_pods_performance_by_array.py
+    :language: python
+
+get_pods_performance
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_pods_performance.py
+    :language: python
+
+get_pods_performance_replication_by_array
+'''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_pods_performance_replication_by_array.py
+    :language: python
+
+get_pods_performance_replication
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_pods_performance_replication.py
+    :language: python
+
+post_pods
+'''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_pods.py
+    :language: python
+
+get_pods_space
+''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_pods_space.py
+    :language: python
+
+put_pods_tags_batch
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/put_pods_tags_batch.py
+    :language: python
+
+delete_pods_tags
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_pods_tags.py
+    :language: python
+
+get_pods_tags
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_pods_tags.py
+    :language: python
+
+post_pods_test
+''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_pods_test.py
+    :language: python
+
+PoliciesApi
+~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_policies_alert_watcher
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_alert_watcher.py
+    :language: python
+
+get_policies_alert_watcher
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_alert_watcher.py
+    :language: python
+
+delete_policies_alert_watcher_members
+'''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_alert_watcher_members.py
+    :language: python
+
+get_policies_alert_watcher_members
+''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_alert_watcher_members.py
+    :language: python
+
+post_policies_alert_watcher_members
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_alert_watcher_members.py
+    :language: python
+
+patch_policies_alert_watcher
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_alert_watcher.py
+    :language: python
+
+post_policies_alert_watcher
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_alert_watcher.py
+    :language: python
+
+delete_policies_alert_watcher_rules
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_alert_watcher_rules.py
+    :language: python
+
+get_policies_alert_watcher_rules
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_alert_watcher_rules.py
+    :language: python
+
+patch_policies_alert_watcher_rules
+''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_alert_watcher_rules.py
+    :language: python
+
+post_policies_alert_watcher_rules
+'''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_alert_watcher_rules.py
+    :language: python
+
+get_policies_alert_watcher_rules_test
+'''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_alert_watcher_rules_test.py
+    :language: python
+
+delete_policies_antivirus
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_antivirus.py
+    :language: python
+
+get_policies_antivirus
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_antivirus.py
+    :language: python
+
+delete_policies_antivirus_members
+'''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_antivirus_members.py
+    :language: python
+
+get_policies_antivirus_members
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_antivirus_members.py
+    :language: python
+
+post_policies_antivirus_members
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_antivirus_members.py
+    :language: python
+
+patch_policies_antivirus
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_antivirus.py
+    :language: python
+
+post_policies_antivirus
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_antivirus.py
+    :language: python
+
+delete_policies_antivirus_rules
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_antivirus_rules.py
+    :language: python
+
+get_policies_antivirus_rules
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_antivirus_rules.py
+    :language: python
+
+patch_policies_antivirus_rules
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_antivirus_rules.py
+    :language: python
+
+post_policies_antivirus_rules
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_antivirus_rules.py
+    :language: python
+
+delete_policies_audit_file
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_audit_file.py
+    :language: python
+
+get_policies_audit_file
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_audit_file.py
+    :language: python
+
+delete_policies_audit_file_members
+''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_audit_file_members.py
+    :language: python
+
+get_policies_audit_file_members
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_audit_file_members.py
+    :language: python
+
+post_policies_audit_file_members
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_audit_file_members.py
+    :language: python
+
+patch_policies_audit_file
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_audit_file.py
+    :language: python
+
+post_policies_audit_file
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_audit_file.py
+    :language: python
+
+delete_policies_autodir
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_autodir.py
+    :language: python
+
+get_policies_autodir
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_autodir.py
+    :language: python
+
+delete_policies_autodir_members
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_autodir_members.py
+    :language: python
+
+get_policies_autodir_members
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_autodir_members.py
+    :language: python
+
+post_policies_autodir_members
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_autodir_members.py
+    :language: python
+
+patch_policies_autodir
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_autodir.py
+    :language: python
+
+post_policies_autodir
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_autodir.py
+    :language: python
+
+get_policies
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies.py
+    :language: python
+
+delete_policies_management_access
+'''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_management_access.py
+    :language: python
+
+get_policies_management_access
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_management_access.py
+    :language: python
+
+delete_policies_management_access_members
+'''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_management_access_members.py
+    :language: python
+
+get_policies_management_access_members
+''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_management_access_members.py
+    :language: python
+
+post_policies_management_access_members
+'''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_management_access_members.py
+    :language: python
+
+patch_policies_management_access
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_management_access.py
+    :language: python
+
+post_policies_management_access
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_management_access.py
+    :language: python
+
+get_policies_members
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_members.py
+    :language: python
+
+delete_policies_network_access
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_network_access.py
+    :language: python
+
+get_policies_network_access
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_network_access.py
+    :language: python
+
+get_policies_network_access_members
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_network_access_members.py
+    :language: python
+
+patch_policies_network_access
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_network_access.py
+    :language: python
+
+post_policies_network_access
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_network_access.py
+    :language: python
+
+delete_policies_network_access_rules
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_network_access_rules.py
+    :language: python
+
+get_policies_network_access_rules
+'''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_network_access_rules.py
+    :language: python
+
+patch_policies_network_access_rules
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_network_access_rules.py
+    :language: python
+
+post_policies_network_access_rules
+''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_network_access_rules.py
+    :language: python
+
+delete_policies_nfs_client_rules
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_nfs_client_rules.py
+    :language: python
+
+get_policies_nfs_client_rules
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_nfs_client_rules.py
+    :language: python
+
+patch_policies_nfs_client_rules
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_nfs_client_rules.py
+    :language: python
+
+post_policies_nfs_client_rules
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_nfs_client_rules.py
+    :language: python
+
+delete_policies_nfs
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_nfs.py
+    :language: python
+
+get_policies_nfs
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_nfs.py
+    :language: python
+
+delete_policies_nfs_members
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_nfs_members.py
+    :language: python
+
+get_policies_nfs_members
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_nfs_members.py
+    :language: python
+
+post_policies_nfs_members
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_nfs_members.py
+    :language: python
+
+patch_policies_nfs
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_nfs.py
+    :language: python
+
+post_policies_nfs
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_nfs.py
+    :language: python
+
+get_policies_object_store_access
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_object_store_access.py
+    :language: python
+
+delete_policies_object_store_access_members
+'''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_object_store_access_members.py
+    :language: python
+
+get_policies_object_store_access_members
+''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_object_store_access_members.py
+    :language: python
+
+post_policies_object_store_access_members
+'''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_object_store_access_members.py
+    :language: python
+
+get_policies_object_store_access_rules
+''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_object_store_access_rules.py
+    :language: python
+
+get_policies_password
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_password.py
+    :language: python
+
+patch_policies_password
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_password.py
+    :language: python
+
+delete_policies_qos
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_qos.py
+    :language: python
+
+get_policies_qos
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_qos.py
+    :language: python
+
+delete_policies_qos_members
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_qos_members.py
+    :language: python
+
+get_policies_qos_members
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_qos_members.py
+    :language: python
+
+post_policies_qos_members
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_qos_members.py
+    :language: python
+
+patch_policies_qos
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_qos.py
+    :language: python
+
+post_policies_qos
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_qos.py
+    :language: python
+
+delete_policies_quota
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_quota.py
+    :language: python
+
+get_policies_quota
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_quota.py
+    :language: python
+
+delete_policies_quota_members
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_quota_members.py
+    :language: python
+
+get_policies_quota_members
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_quota_members.py
+    :language: python
+
+post_policies_quota_members
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_quota_members.py
+    :language: python
+
+patch_policies_quota
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_quota.py
+    :language: python
+
+post_policies_quota
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_quota.py
+    :language: python
+
+delete_policies_quota_rules
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_quota_rules.py
+    :language: python
+
+get_policies_quota_rules
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_quota_rules.py
+    :language: python
+
+patch_policies_quota_rules
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_quota_rules.py
+    :language: python
+
+post_policies_quota_rules
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_quota_rules.py
+    :language: python
+
+delete_policies_smb_client_rules
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_smb_client_rules.py
+    :language: python
+
+get_policies_smb_client_rules
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_smb_client_rules.py
+    :language: python
+
+post_policies_smb_client_rules
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_smb_client_rules.py
+    :language: python
+
+delete_policies_smb
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_smb.py
+    :language: python
+
+get_policies_smb
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_smb.py
+    :language: python
+
+delete_policies_smb_members
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_smb_members.py
+    :language: python
+
+get_policies_smb_members
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_smb_members.py
+    :language: python
+
+post_policies_smb_members
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_smb_members.py
+    :language: python
+
+patch_policies_smb
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_smb.py
+    :language: python
+
+post_policies_smb
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_smb.py
+    :language: python
+
+delete_policies_snapshot
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_snapshot.py
+    :language: python
+
+get_policies_snapshot
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_snapshot.py
+    :language: python
+
+delete_policies_snapshot_members
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_snapshot_members.py
+    :language: python
+
+get_policies_snapshot_members
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_snapshot_members.py
+    :language: python
+
+post_policies_snapshot_members
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_snapshot_members.py
+    :language: python
+
+patch_policies_snapshot
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_snapshot.py
+    :language: python
+
+post_policies_snapshot
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_snapshot.py
+    :language: python
+
+delete_policies_snapshot_rules
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_snapshot_rules.py
+    :language: python
+
+get_policies_snapshot_rules
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_snapshot_rules.py
+    :language: python
+
+patch_policies_snapshot_rules
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_snapshot_rules.py
+    :language: python
+
+post_policies_snapshot_rules
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_snapshot_rules.py
+    :language: python
+
+delete_policies_tls
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_tls.py
+    :language: python
+
+get_policies_tls
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_tls.py
+    :language: python
+
+delete_policies_tls_members
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_tls_members.py
+    :language: python
+
+get_policies_tls_members
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_tls_members.py
+    :language: python
+
+post_policies_tls_members
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_tls_members.py
+    :language: python
+
+patch_policies_tls
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_tls.py
+    :language: python
+
+post_policies_tls
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_tls.py
+    :language: python
+
+delete_policies_user_group_quota
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_user_group_quota.py
+    :language: python
+
+get_policies_user_group_quota
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_user_group_quota.py
+    :language: python
+
+delete_policies_user_group_quota_members
+''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_user_group_quota_members.py
+    :language: python
+
+get_policies_user_group_quota_members
+'''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_user_group_quota_members.py
+    :language: python
+
+post_policies_user_group_quota_members
+''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_user_group_quota_members.py
+    :language: python
+
+patch_policies_user_group_quota
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_user_group_quota.py
+    :language: python
+
+post_policies_user_group_quota
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_user_group_quota.py
+    :language: python
+
+delete_policies_user_group_quota_rules
+''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_policies_user_group_quota_rules.py
+    :language: python
+
+get_policies_user_group_quota_rules
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_policies_user_group_quota_rules.py
+    :language: python
+
+patch_policies_user_group_quota_rules
+'''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_policies_user_group_quota_rules.py
+    :language: python
+
+post_policies_user_group_quota_rules
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_policies_user_group_quota_rules.py
+    :language: python
+
+PortsApi
+~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_ports
+'''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_ports.py
+    :language: python
+
+get_ports_initiators
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_ports_initiators.py
+    :language: python
+
+PresetsApi
+~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_presets_workload
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_presets_workload.py
+    :language: python
+
+get_presets_workload
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_presets_workload.py
+    :language: python
+
+patch_presets_workload
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_presets_workload.py
+    :language: python
+
+post_presets_workload
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_presets_workload.py
+    :language: python
+
+put_presets_workload
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/put_presets_workload.py
+    :language: python
+
+ProtectionGroupSnapshotsApi
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_protection_group_snapshots
+'''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_protection_group_snapshots.py
+    :language: python
+
+get_protection_group_snapshots
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_protection_group_snapshots.py
+    :language: python
+
+patch_protection_group_snapshots
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_protection_group_snapshots.py
+    :language: python
+
+post_protection_group_snapshots
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_protection_group_snapshots.py
+    :language: python
+
+post_protection_group_snapshots_replica
+'''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_protection_group_snapshots_replica.py
+    :language: python
+
+put_protection_group_snapshots_tags_batch
+'''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/put_protection_group_snapshots_tags_batch.py
+    :language: python
+
+delete_protection_group_snapshots_tags
+''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_protection_group_snapshots_tags.py
+    :language: python
+
+get_protection_group_snapshots_tags
+'''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_protection_group_snapshots_tags.py
+    :language: python
+
+post_protection_group_snapshots_test
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_protection_group_snapshots_test.py
+    :language: python
+
+get_protection_group_snapshots_transfer
+'''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_protection_group_snapshots_transfer.py
+    :language: python
+
+ProtectionGroupsApi
+~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_protection_groups
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_protection_groups.py
+    :language: python
+
+get_protection_groups
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_protection_groups.py
+    :language: python
+
+delete_protection_groups_host_groups
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_protection_groups_host_groups.py
+    :language: python
+
+get_protection_groups_host_groups
+'''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_protection_groups_host_groups.py
+    :language: python
+
+post_protection_groups_host_groups
+''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_protection_groups_host_groups.py
+    :language: python
+
+delete_protection_groups_hosts
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_protection_groups_hosts.py
+    :language: python
+
+get_protection_groups_hosts
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_protection_groups_hosts.py
+    :language: python
+
+post_protection_groups_hosts
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_protection_groups_hosts.py
+    :language: python
+
+patch_protection_groups
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_protection_groups.py
+    :language: python
+
+get_protection_groups_performance_replication_by_array
+''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_protection_groups_performance_replication_by_array.py
+    :language: python
+
+get_protection_groups_performance_replication
+'''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_protection_groups_performance_replication.py
+    :language: python
+
+post_protection_groups
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_protection_groups.py
+    :language: python
+
+get_protection_groups_space
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_protection_groups_space.py
+    :language: python
+
+put_protection_groups_tags_batch
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/put_protection_groups_tags_batch.py
+    :language: python
+
+delete_protection_groups_tags
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_protection_groups_tags.py
+    :language: python
+
+get_protection_groups_tags
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_protection_groups_tags.py
+    :language: python
+
+delete_protection_groups_targets
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_protection_groups_targets.py
+    :language: python
+
+get_protection_groups_targets
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_protection_groups_targets.py
+    :language: python
+
+patch_protection_groups_targets
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_protection_groups_targets.py
+    :language: python
+
+post_protection_groups_targets
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_protection_groups_targets.py
+    :language: python
+
+delete_protection_groups_volumes
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_protection_groups_volumes.py
+    :language: python
+
+get_protection_groups_volumes
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_protection_groups_volumes.py
+    :language: python
+
+post_protection_groups_volumes
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_protection_groups_volumes.py
+    :language: python
+
+RealmConnectionsApi
+~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_realm_connections_connection_keys
+''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_realm_connections_connection_keys.py
+    :language: python
+
+get_realm_connections_connection_keys
+'''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_realm_connections_connection_keys.py
+    :language: python
+
+post_realm_connections_connection_keys
+''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_realm_connections_connection_keys.py
+    :language: python
+
+delete_realm_connections
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_realm_connections.py
+    :language: python
+
+get_realm_connections
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_realm_connections.py
+    :language: python
+
+patch_realm_connections
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_realm_connections.py
+    :language: python
+
+post_realm_connections
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_realm_connections.py
+    :language: python
+
+RealmsApi
+~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_realms
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_realms.py
+    :language: python
+
+get_realms
+''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_realms.py
+    :language: python
+
+delete_realms_members
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_realms_members.py
+    :language: python
+
+get_realms_members
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_realms_members.py
+    :language: python
+
+post_realms_members
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_realms_members.py
+    :language: python
+
+patch_realms
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_realms.py
+    :language: python
+
+get_realms_performance
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_realms_performance.py
+    :language: python
+
+post_realms
+'''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_realms.py
+    :language: python
+
+get_realms_qos
+''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_realms_qos.py
+    :language: python
+
+get_realms_space
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_realms_space.py
+    :language: python
+
+put_realms_tags_batch
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/put_realms_tags_batch.py
+    :language: python
+
+delete_realms_tags
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_realms_tags.py
+    :language: python
+
+get_realms_tags
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_realms_tags.py
+    :language: python
+
+RemoteArraysApi
+~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_remote_arrays
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_remote_arrays.py
+    :language: python
+
+patch_remote_arrays
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_remote_arrays.py
+    :language: python
+
+RemotePodsApi
+~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_remote_pods
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_remote_pods.py
+    :language: python
+
+get_remote_pods_tags
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_remote_pods_tags.py
+    :language: python
+
+RemoteProtectionGroupSnapshotsApi
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_remote_protection_group_snapshots
+''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_remote_protection_group_snapshots.py
+    :language: python
+
+get_remote_protection_group_snapshots
+'''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_remote_protection_group_snapshots.py
+    :language: python
+
+patch_remote_protection_group_snapshots
+'''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_remote_protection_group_snapshots.py
+    :language: python
+
+post_remote_protection_group_snapshots
+''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_remote_protection_group_snapshots.py
+    :language: python
+
+post_remote_protection_group_snapshots_test
+'''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_remote_protection_group_snapshots_test.py
+    :language: python
+
+get_remote_protection_group_snapshots_transfer
+''''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_remote_protection_group_snapshots_transfer.py
+    :language: python
+
+RemoteProtectionGroupsApi
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_remote_protection_groups
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_remote_protection_groups.py
+    :language: python
+
+get_remote_protection_groups
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_remote_protection_groups.py
+    :language: python
+
+patch_remote_protection_groups
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_remote_protection_groups.py
+    :language: python
+
+RemoteRealmsApi
+~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_remote_realms
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_remote_realms.py
+    :language: python
+
+get_remote_realms_tags
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_remote_realms_tags.py
+    :language: python
+
+RemoteVolumeSnapshotsApi
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_remote_volume_snapshots
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_remote_volume_snapshots.py
+    :language: python
+
+get_remote_volume_snapshots
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_remote_volume_snapshots.py
+    :language: python
+
+patch_remote_volume_snapshots
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_remote_volume_snapshots.py
+    :language: python
+
+post_remote_volume_snapshots
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_remote_volume_snapshots.py
+    :language: python
+
+get_remote_volume_snapshots_transfer
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_remote_volume_snapshots_transfer.py
+    :language: python
+
+ResourceAccessesApi
+~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+post_resource_accesses_batch
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_resource_accesses_batch.py
+    :language: python
+
+delete_resource_accesses
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_resource_accesses.py
+    :language: python
+
+get_resource_accesses
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_resource_accesses.py
+    :language: python
+
+get_resource_accesses_status
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_resource_accesses_status.py
+    :language: python
+
+SAML2SSOApi
+~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_sso_saml2_idps
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_sso_saml2_idps.py
+    :language: python
+
+get_sso_saml2_idps
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_sso_saml2_idps.py
+    :language: python
+
+patch_sso_saml2_idps
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_sso_saml2_idps.py
+    :language: python
+
+post_sso_saml2_idps
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_sso_saml2_idps.py
+    :language: python
+
+get_sso_saml2_idps_test
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_sso_saml2_idps_test.py
+    :language: python
+
+patch_sso_saml2_idps_test
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_sso_saml2_idps_test.py
+    :language: python
+
+SMISApi
+~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_smi_s
+'''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_smi_s.py
+    :language: python
+
+patch_smi_s
+'''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_smi_s.py
+    :language: python
+
+SMTPApi
+~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_smtp_servers
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_smtp_servers.py
+    :language: python
+
+patch_smtp_servers
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_smtp_servers.py
+    :language: python
+
+SNMPAgentsApi
+~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_snmp_agents
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_snmp_agents.py
+    :language: python
+
+get_snmp_agents_mib
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_snmp_agents_mib.py
+    :language: python
+
+patch_snmp_agents
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_snmp_agents.py
+    :language: python
+
+SNMPManagersApi
+~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_snmp_managers
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_snmp_managers.py
+    :language: python
+
+get_snmp_managers
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_snmp_managers.py
+    :language: python
+
+patch_snmp_managers
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_snmp_managers.py
+    :language: python
+
+post_snmp_managers
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_snmp_managers.py
+    :language: python
+
+get_snmp_managers_test
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_snmp_managers_test.py
+    :language: python
+
+ServersApi
+~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_servers
+''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_servers.py
+    :language: python
+
+get_servers
+'''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_servers.py
+    :language: python
+
+patch_servers
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_servers.py
+    :language: python
+
+delete_servers_policies_tls
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_servers_policies_tls.py
+    :language: python
+
+get_servers_policies_tls
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_servers_policies_tls.py
+    :language: python
+
+post_servers_policies_tls
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_servers_policies_tls.py
+    :language: python
+
+post_servers
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_servers.py
+    :language: python
+
+SessionsApi
+~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_sessions
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_sessions.py
+    :language: python
+
+SoftwareApi
+~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_software_bundle
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_software_bundle.py
+    :language: python
+
+post_software_bundle
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_software_bundle.py
+    :language: python
+
+delete_software_check
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_software_check.py
+    :language: python
+
+get_software_check
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_software_check.py
+    :language: python
+
+post_software_check
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_software_check.py
+    :language: python
+
+delete_software
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_software.py
+    :language: python
+
+get_software
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_software.py
+    :language: python
+
+get_software_installation_steps
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_software_installation_steps.py
+    :language: python
+
+get_software_installations
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_software_installations.py
+    :language: python
+
+patch_software_installations
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_software_installations.py
+    :language: python
+
+post_software_installations
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_software_installations.py
+    :language: python
+
+get_software_patches_catalog
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_software_patches_catalog.py
+    :language: python
+
+get_software_patches
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_software_patches.py
+    :language: python
+
+post_software_patches
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_software_patches.py
+    :language: python
+
+post_software
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_software.py
+    :language: python
+
+get_software_versions
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_software_versions.py
+    :language: python
+
+StorageClassesApi
+~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_storage_classes_members
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_storage_classes_members.py
+    :language: python
+
+SubnetsApi
+~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_subnets
+''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_subnets.py
+    :language: python
+
+get_subnets
+'''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_subnets.py
+    :language: python
+
+patch_subnets
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_subnets.py
+    :language: python
+
+post_subnets
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_subnets.py
+    :language: python
+
+SubscriptionAssetsApi
+~~~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_subscription_assets
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_subscription_assets.py
+    :language: python
+
+SubscriptionsApi
+~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_subscriptions
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_subscriptions.py
+    :language: python
+
+SupportApi
+~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_support_diagnostics_details
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_support_diagnostics_details.py
+    :language: python
+
+get_support_diagnostics_settings
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_support_diagnostics_settings.py
+    :language: python
+
+patch_support_diagnostics_settings
+''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_support_diagnostics_settings.py
+    :language: python
+
+get_support
+'''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_support.py
+    :language: python
+
+patch_support
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_support.py
+    :language: python
+
+get_support_remote_assist_sessions
+''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_support_remote_assist_sessions.py
+    :language: python
+
+patch_support_remote_assist_sessions
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_support_remote_assist_sessions.py
+    :language: python
+
+get_support_remote_assist_sessions_settings
+'''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_support_remote_assist_sessions_settings.py
+    :language: python
+
+patch_support_remote_assist_sessions_settings
+'''''''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_support_remote_assist_sessions_settings.py
+    :language: python
+
+get_support_system_manifest
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_support_system_manifest.py
+    :language: python
+
+get_support_test
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_support_test.py
+    :language: python
+
+SyslogApi
+~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_syslog_servers
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_syslog_servers.py
+    :language: python
+
+get_syslog_servers
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_syslog_servers.py
+    :language: python
+
+patch_syslog_servers
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_syslog_servers.py
+    :language: python
+
+post_syslog_servers
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_syslog_servers.py
+    :language: python
+
+get_syslog_servers_settings
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_syslog_servers_settings.py
+    :language: python
+
+patch_syslog_servers_settings
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_syslog_servers_settings.py
+    :language: python
+
+get_syslog_servers_test
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_syslog_servers_test.py
+    :language: python
+
+TopologyGroupsApi
+~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_topology_groups_arrays
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_topology_groups_arrays.py
+    :language: python
+
+delete_topology_groups
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_topology_groups.py
+    :language: python
+
+get_topology_groups
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_topology_groups.py
+    :language: python
+
+delete_topology_groups_members
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_topology_groups_members.py
+    :language: python
+
+get_topology_groups_members
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_topology_groups_members.py
+    :language: python
+
+post_topology_groups_members
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_topology_groups_members.py
+    :language: python
+
+patch_topology_groups
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_topology_groups.py
+    :language: python
+
+post_topology_groups
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_topology_groups.py
+    :language: python
+
+UserGroupQuotasApi
+~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_directory_group_quotas
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directory_group_quotas.py
+    :language: python
+
+get_directory_user_quotas
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_directory_user_quotas.py
+    :language: python
+
+VchostConnectionsApi
+~~~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_vchost_connections
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_vchost_connections.py
+    :language: python
+
+get_vchost_connections
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_vchost_connections.py
+    :language: python
+
+post_vchost_connections
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_vchost_connections.py
+    :language: python
+
+VchostsApi
+~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_vchosts_certificates
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_vchosts_certificates.py
+    :language: python
+
+get_vchosts_certificates
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_vchosts_certificates.py
+    :language: python
+
+patch_vchosts_certificates
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_vchosts_certificates.py
+    :language: python
+
+post_vchosts_certificates
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_vchosts_certificates.py
+    :language: python
+
+delete_vchosts
+''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_vchosts.py
+    :language: python
+
+delete_vchosts_endpoints
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_vchosts_endpoints.py
+    :language: python
+
+get_vchosts_endpoints
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_vchosts_endpoints.py
+    :language: python
+
+patch_vchosts_endpoints
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_vchosts_endpoints.py
+    :language: python
+
+post_vchosts_endpoints
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_vchosts_endpoints.py
+    :language: python
+
+get_vchosts
+'''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_vchosts.py
+    :language: python
+
+patch_vchosts
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_vchosts.py
+    :language: python
+
+post_vchosts
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_vchosts.py
+    :language: python
+
+VirtualMachinesApi
+~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+get_virtual_machine_snapshots
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_virtual_machine_snapshots.py
+    :language: python
+
+get_virtual_machine_volume_snapshots
+''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_virtual_machine_volume_snapshots.py
+    :language: python
+
+get_virtual_machines
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_virtual_machines.py
+    :language: python
+
+patch_virtual_machines
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_virtual_machines.py
+    :language: python
+
+post_virtual_machines
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_virtual_machines.py
+    :language: python
+
+VolumeGroupsApi
+~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_volume_groups
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_volume_groups.py
+    :language: python
+
+get_volume_groups
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volume_groups.py
+    :language: python
+
+patch_volume_groups
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_volume_groups.py
+    :language: python
+
+get_volume_groups_performance
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volume_groups_performance.py
+    :language: python
+
+post_volume_groups
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_volume_groups.py
+    :language: python
+
+get_volume_groups_qos
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volume_groups_qos.py
+    :language: python
+
+get_volume_groups_space
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volume_groups_space.py
+    :language: python
+
+put_volume_groups_tags_batch
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/put_volume_groups_tags_batch.py
+    :language: python
+
+delete_volume_groups_tags
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_volume_groups_tags.py
+    :language: python
+
+get_volume_groups_tags
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volume_groups_tags.py
+    :language: python
+
+get_volume_groups_volumes
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volume_groups_volumes.py
+    :language: python
+
+VolumeSnapshotsApi
+~~~~~~~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+post_volume_snapshots_batch
+'''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_volume_snapshots_batch.py
+    :language: python
+
+delete_volume_snapshots
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_volume_snapshots.py
+    :language: python
+
+get_volume_snapshots
+''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volume_snapshots.py
+    :language: python
+
+patch_volume_snapshots
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_volume_snapshots.py
+    :language: python
+
+post_volume_snapshots
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_volume_snapshots.py
+    :language: python
+
+put_volume_snapshots_tags_batch
+'''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/put_volume_snapshots_tags_batch.py
+    :language: python
+
+delete_volume_snapshots_tags
+''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_volume_snapshots_tags.py
+    :language: python
+
+get_volume_snapshots_tags
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volume_snapshots_tags.py
+    :language: python
+
+post_volume_snapshots_test
+''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_volume_snapshots_test.py
+    :language: python
+
+get_volume_snapshots_transfer
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volume_snapshots_transfer.py
+    :language: python
+
+VolumesApi
+~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+post_volumes_batch
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_volumes_batch.py
+    :language: python
+
+post_volumes_batch_test
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_volumes_batch_test.py
+    :language: python
+
+delete_volumes
+''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_volumes.py
+    :language: python
+
+get_volumes_diff
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volumes_diff.py
+    :language: python
+
+get_volumes
+'''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volumes.py
+    :language: python
+
+patch_volumes
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_volumes.py
+    :language: python
+
+get_volumes_performance_by_array
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volumes_performance_by_array.py
+    :language: python
+
+get_volumes_performance
+'''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volumes_performance.py
+    :language: python
+
+post_volumes
+''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_volumes.py
+    :language: python
+
+delete_volumes_protection_groups
+''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_volumes_protection_groups.py
+    :language: python
+
+get_volumes_protection_groups
+'''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volumes_protection_groups.py
+    :language: python
+
+post_volumes_protection_groups
+''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_volumes_protection_groups.py
+    :language: python
+
+get_volumes_qos
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volumes_qos.py
+    :language: python
+
+get_volumes_space
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volumes_space.py
+    :language: python
+
+put_volumes_tags_batch
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/put_volumes_tags_batch.py
+    :language: python
+
+delete_volumes_tags
+'''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_volumes_tags.py
+    :language: python
+
+get_volumes_tags
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volumes_tags.py
+    :language: python
+
+post_volumes_test
+'''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_volumes_test.py
+    :language: python
+
+get_volumes_volume_groups
+'''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_volumes_volume_groups.py
+    :language: python
+
+WorkloadsApi
+~~~~~~~~~~~~
+
+The following examples assume that ``client`` is an instantiated ``flasharray.Client`` object as shown in :ref:`Instantiating a FlashArray Client`.
+
+delete_workloads
+''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_workloads.py
+    :language: python
+
+get_workloads
+'''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_workloads.py
+    :language: python
+
+patch_workloads
+'''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/patch_workloads.py
+    :language: python
+
+get_workloads_placement_recommendations
+'''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_workloads_placement_recommendations.py
+    :language: python
+
+post_workloads_placement_recommendations
+''''''''''''''''''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_workloads_placement_recommendations.py
+    :language: python
+
+post_workloads
+''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/post_workloads.py
+    :language: python
+
+put_workloads_tags_batch
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/put_workloads_tags_batch.py
+    :language: python
+
+delete_workloads_tags
+'''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/delete_workloads_tags.py
+    :language: python
+
+get_workloads_tags
+''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.59/get_workloads_tags.py
+    :language: python
