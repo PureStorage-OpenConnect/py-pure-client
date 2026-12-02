@@ -13730,9 +13730,9 @@ class Client(object):
         _return_http_data_only: Optional[bool] = None,
         _request_timeout: Optional[Union[float, Tuple[float, float]]] = None
     ) -> Union[ValidResponse, ErrorResponse]:
-        """List connection paths
+        """List support settings
         
-        Displays connection paths between the current array and each connected array.
+        Displays the array's phonehome and proxy settings and the status of remote assist.
         
         :param authorization: Deprecated. Please use Client level authorization
         :type authorization: str
@@ -13823,9 +13823,9 @@ class Client(object):
         _return_http_data_only: Optional[bool] = None,
         _request_timeout: Optional[Union[float, Tuple[float, float]]] = None
     ) -> Union[ValidResponse, ErrorResponse]:
-        """Create connection path
+        """Update support settings
         
-        Creates a connection path from the array to another array.
+        Updates the array's phonehome or proxy settings, or starts or stops a remote assist session.
         
         :param support: (required)
         :type support: SupportPatch

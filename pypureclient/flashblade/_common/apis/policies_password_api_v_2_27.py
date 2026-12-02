@@ -354,3 +354,5 @@ class PoliciesPasswordApi:
     api229_password_policies_patch_with_http_info = password_policies_patch_with_http_info
     api230_password_policies_get_with_http_info = password_policies_get_with_http_info
     api230_password_policies_patch_with_http_info = password_policies_patch_with_http_info
+    api231_password_policies_get_with_http_info = password_policies_get_with_http_info
+    api231_password_policies_patch_with_http_info = password_policies_patch_with_http_info

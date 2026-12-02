@@ -24,7 +24,7 @@ try:
     from pydantic.v1 import BaseModel, Field, StrictBool, StrictInt, StrictStr, conlist
 except ModuleNotFoundError:
     from pydantic import BaseModel, Field, StrictBool, StrictInt, StrictStr, conlist
-from pypureclient.flashblade._common.models.bucket_defaults_readonly_v_2_8 import BucketDefaultsReadonly
+from pypureclient.flashblade._common.models.bucket_defaults_readonly_v_2_22 import BucketDefaultsReadonly
 from pypureclient.flashblade._common.models.fixed_reference_v_2_22 import FixedReference
 from pypureclient.flashblade._common.models.public_access_config_v_2_12 import PublicAccessConfig
 from pypureclient.flashblade._common.models.space_v_2_16 import Space

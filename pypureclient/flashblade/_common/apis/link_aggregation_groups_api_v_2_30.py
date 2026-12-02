@@ -599,3 +599,7 @@ class LinkAggregationGroupsApi:
     api230_link_aggregation_groups_get_with_http_info = link_aggregation_groups_get_with_http_info
     api230_link_aggregation_groups_patch_with_http_info = link_aggregation_groups_patch_with_http_info
     api230_link_aggregation_groups_post_with_http_info = link_aggregation_groups_post_with_http_info
+    api231_link_aggregation_groups_delete_with_http_info = link_aggregation_groups_delete_with_http_info
+    api231_link_aggregation_groups_get_with_http_info = link_aggregation_groups_get_with_http_info
+    api231_link_aggregation_groups_patch_with_http_info = link_aggregation_groups_patch_with_http_info
+    api231_link_aggregation_groups_post_with_http_info = link_aggregation_groups_post_with_http_info

@@ -225,3 +225,4 @@ class AuditsApi:
     api228_audits_get_with_http_info = audits_get_with_http_info
     api229_audits_get_with_http_info = audits_get_with_http_info
     api230_audits_get_with_http_info = audits_get_with_http_info
+    api231_audits_get_with_http_info = audits_get_with_http_info

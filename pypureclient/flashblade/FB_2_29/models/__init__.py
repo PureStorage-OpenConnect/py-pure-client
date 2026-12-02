@@ -151,7 +151,7 @@ __class_model_dict = {
     'BucketAuditFilterResponse': __LazyModelLoader('..._common.models.bucket_audit_filter_response_v_2_22', 'BucketAuditFilterResponse'),
     'BucketAuditFilterWithContext': __LazyModelLoader('..._common.models.bucket_audit_filter_with_context_v_2_22', 'BucketAuditFilterWithContext'),
     'BucketDefaults': __LazyModelLoader('..._common.models.bucket_defaults_v_2_8', 'BucketDefaults'),
-    'BucketDefaultsReadonly': __LazyModelLoader('..._common.models.bucket_defaults_readonly_v_2_8', 'BucketDefaultsReadonly'),
+    'BucketDefaultsReadonly': __LazyModelLoader('..._common.models.bucket_defaults_readonly_v_2_22', 'BucketDefaultsReadonly'),
     'BucketEradicationConfig': __LazyModelLoader('..._common.models.bucket_eradication_config_v_2_13', 'BucketEradicationConfig'),
     'BucketGetResponse': __LazyModelLoader('..._common.models.bucket_get_response_v_2_29', 'BucketGetResponse'),
     'BucketLifecyclePolicy': __LazyModelLoader('..._common.models.bucket_lifecycle_policy_v_2_29', 'BucketLifecyclePolicy'),

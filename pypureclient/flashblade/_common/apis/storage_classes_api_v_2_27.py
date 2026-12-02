@@ -218,3 +218,4 @@ class StorageClassesApi:
     api228_storage_classes_members_get_with_http_info = storage_classes_members_get_with_http_info
     api229_storage_classes_members_get_with_http_info = storage_classes_members_get_with_http_info
     api230_storage_classes_members_get_with_http_info = storage_classes_members_get_with_http_info
+    api231_storage_classes_members_get_with_http_info = storage_classes_members_get_with_http_info
