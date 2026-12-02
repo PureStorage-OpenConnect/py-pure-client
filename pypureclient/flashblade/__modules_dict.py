@@ -29,5 +29,6 @@ __modules_dict = {
     "2.27": "pypureclient.flashblade.FB_2_27",
     "2.28": "pypureclient.flashblade.FB_2_28",
     "2.29": "pypureclient.flashblade.FB_2_29",
-    "2.30": "pypureclient.flashblade.FB_2_30"
+    "2.30": "pypureclient.flashblade.FB_2_30",
+    "2.31": "pypureclient.flashblade.FB_2_31"
 }

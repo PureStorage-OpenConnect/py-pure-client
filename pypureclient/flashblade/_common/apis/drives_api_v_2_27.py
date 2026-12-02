@@ -217,3 +217,4 @@ class DrivesApi:
     api228_drives_get_with_http_info = drives_get_with_http_info
     api229_drives_get_with_http_info = drives_get_with_http_info
     api230_drives_get_with_http_info = drives_get_with_http_info
+    api231_drives_get_with_http_info = drives_get_with_http_info

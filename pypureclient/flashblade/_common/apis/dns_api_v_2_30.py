@@ -639,3 +639,7 @@ class DNSApi:
     api230_dns_get_with_http_info = dns_get_with_http_info
     api230_dns_patch_with_http_info = dns_patch_with_http_info
     api230_dns_post_with_http_info = dns_post_with_http_info
+    api231_dns_delete_with_http_info = dns_delete_with_http_info
+    api231_dns_get_with_http_info = dns_get_with_http_info
+    api231_dns_patch_with_http_info = dns_patch_with_http_info
+    api231_dns_post_with_http_info = dns_post_with_http_info

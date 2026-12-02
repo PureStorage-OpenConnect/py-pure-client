@@ -50,7 +50,7 @@ __class_apis_dict = {
     'NetworkInterfacesApi': __LazyApiLoader('pypureclient.flasharray._common.apis.network_interfaces_api_v_2_4', 'NetworkInterfacesApi', '2.11'),
     'OffloadsApi': __LazyApiLoader('pypureclient.flasharray._common.apis.offloads_api_v_2_1', 'OffloadsApi', '2.11'),
     'PodReplicaLinksApi': __LazyApiLoader('pypureclient.flasharray._common.apis.pod_replica_links_api_v_2_4', 'PodReplicaLinksApi', '2.11'),
-    'PodsApi': __LazyApiLoader('pypureclient.flasharray._common.apis.pods_api_v_2_5', 'PodsApi', '2.11'),
+    'PodsApi': __LazyApiLoader('pypureclient.flasharray._common.apis.pods_api_v_2_4', 'PodsApi', '2.11'),
     'PoliciesApi': __LazyApiLoader('pypureclient.flasharray._common.apis.policies_api_v_2_7', 'PoliciesApi', '2.11'),
     'PortsApi': __LazyApiLoader('pypureclient.flasharray._common.apis.ports_api_v_2_2', 'PortsApi', '2.11'),
     'ProtectionGroupSnapshotsApi': __LazyApiLoader('pypureclient.flasharray._common.apis.protection_group_snapshots_api_v_2_4', 'ProtectionGroupSnapshotsApi', '2.11'),

@@ -217,3 +217,4 @@ class BladesApi:
     api228_blades_get_with_http_info = blades_get_with_http_info
     api229_blades_get_with_http_info = blades_get_with_http_info
     api230_blades_get_with_http_info = blades_get_with_http_info
+    api231_blades_get_with_http_info = blades_get_with_http_info

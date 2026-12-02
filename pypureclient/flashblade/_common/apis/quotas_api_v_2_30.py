@@ -1676,3 +1676,13 @@ class QuotasApi:
     api230_quotas_users_get_with_http_info = quotas_users_get_with_http_info
     api230_quotas_users_patch_with_http_info = quotas_users_patch_with_http_info
     api230_quotas_users_post_with_http_info = quotas_users_post_with_http_info
+    api231_quotas_groups_delete_with_http_info = quotas_groups_delete_with_http_info
+    api231_quotas_groups_get_with_http_info = quotas_groups_get_with_http_info
+    api231_quotas_groups_patch_with_http_info = quotas_groups_patch_with_http_info
+    api231_quotas_groups_post_with_http_info = quotas_groups_post_with_http_info
+    api231_quotas_settings_get_with_http_info = quotas_settings_get_with_http_info
+    api231_quotas_settings_patch_with_http_info = quotas_settings_patch_with_http_info
+    api231_quotas_users_delete_with_http_info = quotas_users_delete_with_http_info
+    api231_quotas_users_get_with_http_info = quotas_users_get_with_http_info
+    api231_quotas_users_patch_with_http_info = quotas_users_patch_with_http_info
+    api231_quotas_users_post_with_http_info = quotas_users_post_with_http_info

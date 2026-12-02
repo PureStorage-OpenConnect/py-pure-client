@@ -787,3 +787,8 @@ class TelemetryTargetsApi:
     api230_telemetry_targets_patch_with_http_info = telemetry_targets_patch_with_http_info
     api230_telemetry_targets_post_with_http_info = telemetry_targets_post_with_http_info
     api230_telemetry_targets_test_get_with_http_info = telemetry_targets_test_get_with_http_info
+    api231_telemetry_targets_delete_with_http_info = telemetry_targets_delete_with_http_info
+    api231_telemetry_targets_get_with_http_info = telemetry_targets_get_with_http_info
+    api231_telemetry_targets_patch_with_http_info = telemetry_targets_patch_with_http_info
+    api231_telemetry_targets_post_with_http_info = telemetry_targets_post_with_http_info
+    api231_telemetry_targets_test_get_with_http_info = telemetry_targets_test_get_with_http_info

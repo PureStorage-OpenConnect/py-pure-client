@@ -546,3 +546,6 @@ class FileSystemJunctionsApi:
     api230_file_system_junctions_delete_with_http_info = file_system_junctions_delete_with_http_info
     api230_file_system_junctions_get_with_http_info = file_system_junctions_get_with_http_info
     api230_file_system_junctions_post_with_http_info = file_system_junctions_post_with_http_info
+    api231_file_system_junctions_delete_with_http_info = file_system_junctions_delete_with_http_info
+    api231_file_system_junctions_get_with_http_info = file_system_junctions_get_with_http_info
+    api231_file_system_junctions_post_with_http_info = file_system_junctions_post_with_http_info

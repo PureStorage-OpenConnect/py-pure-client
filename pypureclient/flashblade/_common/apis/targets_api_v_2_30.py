@@ -805,3 +805,8 @@ class TargetsApi:
     api230_targets_patch_with_http_info = targets_patch_with_http_info
     api230_targets_performance_replication_get_with_http_info = targets_performance_replication_get_with_http_info
     api230_targets_post_with_http_info = targets_post_with_http_info
+    api231_targets_delete_with_http_info = targets_delete_with_http_info
+    api231_targets_get_with_http_info = targets_get_with_http_info
+    api231_targets_patch_with_http_info = targets_patch_with_http_info
+    api231_targets_performance_replication_get_with_http_info = targets_performance_replication_get_with_http_info
+    api231_targets_post_with_http_info = targets_post_with_http_info

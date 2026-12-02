@@ -486,3 +486,6 @@ class NodesApi:
     api230_nodes_batch_post_with_http_info = nodes_batch_post_with_http_info
     api230_nodes_get_with_http_info = nodes_get_with_http_info
     api230_nodes_patch_with_http_info = nodes_patch_with_http_info
+    api231_nodes_batch_post_with_http_info = nodes_batch_post_with_http_info
+    api231_nodes_get_with_http_info = nodes_get_with_http_info
+    api231_nodes_patch_with_http_info = nodes_patch_with_http_info

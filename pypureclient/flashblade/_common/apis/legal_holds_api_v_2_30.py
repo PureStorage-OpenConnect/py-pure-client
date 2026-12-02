@@ -1082,3 +1082,10 @@ class LegalHoldsApi:
     api230_legal_holds_held_entities_post_with_http_info = legal_holds_held_entities_post_with_http_info
     api230_legal_holds_patch_with_http_info = legal_holds_patch_with_http_info
     api230_legal_holds_post_with_http_info = legal_holds_post_with_http_info
+    api231_legal_holds_delete_with_http_info = legal_holds_delete_with_http_info
+    api231_legal_holds_get_with_http_info = legal_holds_get_with_http_info
+    api231_legal_holds_held_entities_get_with_http_info = legal_holds_held_entities_get_with_http_info
+    api231_legal_holds_held_entities_patch_with_http_info = legal_holds_held_entities_patch_with_http_info
+    api231_legal_holds_held_entities_post_with_http_info = legal_holds_held_entities_post_with_http_info
+    api231_legal_holds_patch_with_http_info = legal_holds_patch_with_http_info
+    api231_legal_holds_post_with_http_info = legal_holds_post_with_http_info

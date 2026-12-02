@@ -933,3 +933,9 @@ class ActiveDirectoryApi:
     api230_active_directory_post_with_http_info = active_directory_post_with_http_info
     api230_active_directory_test_get_with_http_info = active_directory_test_get_with_http_info
     api230_active_directory_test_patch_with_http_info = active_directory_test_patch_with_http_info
+    api231_active_directory_delete_with_http_info = active_directory_delete_with_http_info
+    api231_active_directory_get_with_http_info = active_directory_get_with_http_info
+    api231_active_directory_patch_with_http_info = active_directory_patch_with_http_info
+    api231_active_directory_post_with_http_info = active_directory_post_with_http_info
+    api231_active_directory_test_get_with_http_info = active_directory_test_get_with_http_info
+    api231_active_directory_test_patch_with_http_info = active_directory_test_patch_with_http_info

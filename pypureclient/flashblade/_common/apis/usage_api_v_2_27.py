@@ -439,3 +439,5 @@ class UsageApi:
     api229_usage_users_get_with_http_info = usage_users_get_with_http_info
     api230_usage_groups_get_with_http_info = usage_groups_get_with_http_info
     api230_usage_users_get_with_http_info = usage_users_get_with_http_info
+    api231_usage_groups_get_with_http_info = usage_groups_get_with_http_info
+    api231_usage_users_get_with_http_info = usage_users_get_with_http_info
