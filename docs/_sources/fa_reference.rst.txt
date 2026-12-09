@@ -21,10 +21,10 @@ Importable as
 .. module:: pypureclient.flasharray.client
 .. autofunction:: pypureclient.flasharray.client::Client
 
-FlashArray REST 2.59 Client
+FlashArray REST 2.60 Client
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.. module:: pypureclient.flasharray.FA_2_59.client
-.. autoclass:: pypureclient.flasharray.FA_2_59.client::Client
+.. module:: pypureclient.flasharray.FA_2_60.client
+.. autoclass:: pypureclient.flasharray.FA_2_60.client::Client
    :members:
 
 Models
@@ -1398,9 +1398,33 @@ BucketBase
    :model-hide-paramlist: False
    :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
 
+BucketEradicationConfigSharedBase
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. autopydantic_model:: pypureclient.flasharray::BucketEradicationConfigSharedBase
+   :model-show-json: False
+   :model-show-field-summary: False
+   :model-show-config-summary: False
+   :model-show-validator-summary: True
+   :model-show-validator-members: True
+   :undoc-members: True
+   :model-hide-paramlist: False
+   :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
+
 BucketGetResponse
 ~~~~~~~~~~~~~~~~~
 .. autopydantic_model:: pypureclient.flasharray::BucketGetResponse
+   :model-show-json: False
+   :model-show-field-summary: False
+   :model-show-config-summary: False
+   :model-show-validator-summary: True
+   :model-show-validator-members: True
+   :undoc-members: True
+   :model-hide-paramlist: False
+   :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
+
+BucketPatch
+~~~~~~~~~~~
+.. autopydantic_model:: pypureclient.flasharray::BucketPatch
    :model-show-json: False
    :model-show-field-summary: False
    :model-show-config-summary: False
@@ -5106,6 +5130,90 @@ NonCopyableTagBatch
    :model-hide-paramlist: False
    :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
 
+NtpTestResult
+~~~~~~~~~~~~~
+.. autopydantic_model:: pypureclient.flasharray::NtpTestResult
+   :model-show-json: False
+   :model-show-field-summary: False
+   :model-show-config-summary: False
+   :model-show-validator-summary: True
+   :model-show-validator-members: True
+   :undoc-members: True
+   :model-hide-paramlist: False
+   :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
+
+NtpTestResultGetResponse
+~~~~~~~~~~~~~~~~~~~~~~~~
+.. autopydantic_model:: pypureclient.flasharray::NtpTestResultGetResponse
+   :model-show-json: False
+   :model-show-field-summary: False
+   :model-show-config-summary: False
+   :model-show-validator-summary: True
+   :model-show-validator-members: True
+   :undoc-members: True
+   :model-hide-paramlist: False
+   :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
+
+NvmeConfig
+~~~~~~~~~~
+.. autopydantic_model:: pypureclient.flasharray::NvmeConfig
+   :model-show-json: False
+   :model-show-field-summary: False
+   :model-show-config-summary: False
+   :model-show-validator-summary: True
+   :model-show-validator-members: True
+   :undoc-members: True
+   :model-hide-paramlist: False
+   :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
+
+NvmeConfigGetResponse
+~~~~~~~~~~~~~~~~~~~~~
+.. autopydantic_model:: pypureclient.flasharray::NvmeConfigGetResponse
+   :model-show-json: False
+   :model-show-field-summary: False
+   :model-show-config-summary: False
+   :model-show-validator-summary: True
+   :model-show-validator-members: True
+   :undoc-members: True
+   :model-hide-paramlist: False
+   :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
+
+NvmeConfigNvmeStretchAllowOnlyWithFleet
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. autopydantic_model:: pypureclient.flasharray::NvmeConfigNvmeStretchAllowOnlyWithFleet
+   :model-show-json: False
+   :model-show-field-summary: False
+   :model-show-config-summary: False
+   :model-show-validator-summary: True
+   :model-show-validator-members: True
+   :undoc-members: True
+   :model-hide-paramlist: False
+   :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
+
+NvmeConfigPatch
+~~~~~~~~~~~~~~~
+.. autopydantic_model:: pypureclient.flasharray::NvmeConfigPatch
+   :model-show-json: False
+   :model-show-field-summary: False
+   :model-show-config-summary: False
+   :model-show-validator-summary: True
+   :model-show-validator-members: True
+   :undoc-members: True
+   :model-hide-paramlist: False
+   :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
+
+NvmeConfigPatchResponse
+~~~~~~~~~~~~~~~~~~~~~~~
+.. autopydantic_model:: pypureclient.flasharray::NvmeConfigPatchResponse
+   :model-show-json: False
+   :model-show-field-summary: False
+   :model-show-config-summary: False
+   :model-show-validator-summary: True
+   :model-show-validator-members: True
+   :undoc-members: True
+   :model-hide-paramlist: False
+   :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
+
 Oauth210TokenPost400Response
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .. autopydantic_model:: pypureclient.flasharray::Oauth210TokenPost400Response
@@ -5133,6 +5241,42 @@ Oauth210TokenPost401Response
 OauthTokenResponse
 ~~~~~~~~~~~~~~~~~~
 .. autopydantic_model:: pypureclient.flasharray::OauthTokenResponse
+   :model-show-json: False
+   :model-show-field-summary: False
+   :model-show-config-summary: False
+   :model-show-validator-summary: True
+   :model-show-validator-members: True
+   :undoc-members: True
+   :model-hide-paramlist: False
+   :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
+
+ObjectLockConfigRequestBody
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. autopydantic_model:: pypureclient.flasharray::ObjectLockConfigRequestBody
+   :model-show-json: False
+   :model-show-field-summary: False
+   :model-show-config-summary: False
+   :model-show-validator-summary: True
+   :model-show-validator-members: True
+   :undoc-members: True
+   :model-hide-paramlist: False
+   :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
+
+ObjectLockConfigResponse
+~~~~~~~~~~~~~~~~~~~~~~~~
+.. autopydantic_model:: pypureclient.flasharray::ObjectLockConfigResponse
+   :model-show-json: False
+   :model-show-field-summary: False
+   :model-show-config-summary: False
+   :model-show-validator-summary: True
+   :model-show-validator-members: True
+   :undoc-members: True
+   :model-hide-paramlist: False
+   :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
+
+ObjectLockConfigSharedBase
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. autopydantic_model:: pypureclient.flasharray::ObjectLockConfigSharedBase
    :model-show-json: False
    :model-show-field-summary: False
    :model-show-config-summary: False
@@ -5553,6 +5697,18 @@ PageInfoWithoutTotalItemCountResponse
 Performance
 ~~~~~~~~~~~
 .. autopydantic_model:: pypureclient.flasharray::Performance
+   :model-show-json: False
+   :model-show-field-summary: False
+   :model-show-config-summary: False
+   :model-show-validator-summary: True
+   :model-show-validator-members: True
+   :undoc-members: True
+   :model-hide-paramlist: False
+   :exclude-members: to_str, to_json, to_dict, from_json, from_dict, as_request_dict
+
+PerformanceAntivirus
+~~~~~~~~~~~~~~~~~~~~
+.. autopydantic_model:: pypureclient.flasharray::PerformanceAntivirus
    :model-show-json: False
    :model-show-field-summary: False
    :model-show-config-summary: False
@@ -13128,13 +13284,13 @@ post_admins
 get_admins_settings
 '''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_admins_settings.py
+.. literalinclude:: source/examples/FA2.60/get_admins_settings.py
     :language: python
 
 patch_admins_settings
 '''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/patch_admins_settings.py
+.. literalinclude:: source/examples/FA2.60/patch_admins_settings.py
     :language: python
 
 AlertWatchersApi
@@ -13145,25 +13301,25 @@ The following examples assume that ``client`` is an instantiated ``flasharray.Cl
 delete_alert_watchers
 '''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/delete_alert_watchers.py
+.. literalinclude:: source/examples/FA2.60/delete_alert_watchers.py
     :language: python
 
 get_alert_watchers
 ''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_alert_watchers.py
+.. literalinclude:: source/examples/FA2.60/get_alert_watchers.py
     :language: python
 
 patch_alert_watchers
 ''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/patch_alert_watchers.py
+.. literalinclude:: source/examples/FA2.60/patch_alert_watchers.py
     :language: python
 
 post_alert_watchers
 '''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/post_alert_watchers.py
+.. literalinclude:: source/examples/FA2.60/post_alert_watchers.py
     :language: python
 
 get_alert_watchers_test
@@ -13192,7 +13348,7 @@ get_alerts
 patch_alerts
 ''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/patch_alerts.py
+.. literalinclude:: source/examples/FA2.60/patch_alerts.py
     :language: python
 
 get_alerts_rules_catalog
@@ -13204,7 +13360,7 @@ get_alerts_rules_catalog
 delete_alerts_rules
 '''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/delete_alerts_rules.py
+.. literalinclude:: source/examples/FA2.60/delete_alerts_rules.py
     :language: python
 
 get_alerts_rules
@@ -13216,13 +13372,13 @@ get_alerts_rules
 patch_alerts_rules
 ''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/patch_alerts_rules.py
+.. literalinclude:: source/examples/FA2.60/patch_alerts_rules.py
     :language: python
 
 post_alerts_rules
 '''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/post_alerts_rules.py
+.. literalinclude:: source/examples/FA2.60/post_alerts_rules.py
     :language: python
 
 AntivirusApi
@@ -13362,7 +13518,7 @@ The following examples assume that ``client`` is an instantiated ``flasharray.Cl
 get_arrays_cache
 ''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_arrays_cache.py
+.. literalinclude:: source/examples/FA2.60/get_arrays_cache.py
     :language: python
 
 get_arrays_cloud_capacity
@@ -13422,61 +13578,61 @@ get_arrays_cloud_provider_tags
 delete_arrays
 '''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/delete_arrays.py
+.. literalinclude:: source/examples/FA2.60/delete_arrays.py
     :language: python
 
 delete_arrays_erasures
 ''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/delete_arrays_erasures.py
+.. literalinclude:: source/examples/FA2.60/delete_arrays_erasures.py
     :language: python
 
 get_arrays_erasures
 '''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_arrays_erasures.py
+.. literalinclude:: source/examples/FA2.60/get_arrays_erasures.py
     :language: python
 
 patch_arrays_erasures
 '''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/patch_arrays_erasures.py
+.. literalinclude:: source/examples/FA2.60/patch_arrays_erasures.py
     :language: python
 
 post_arrays_erasures
 ''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/post_arrays_erasures.py
+.. literalinclude:: source/examples/FA2.60/post_arrays_erasures.py
     :language: python
 
 get_arrays_eula
 '''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_arrays_eula.py
+.. literalinclude:: source/examples/FA2.60/get_arrays_eula.py
     :language: python
 
 patch_arrays_eula
 '''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/patch_arrays_eula.py
+.. literalinclude:: source/examples/FA2.60/patch_arrays_eula.py
     :language: python
 
 delete_arrays_factory_reset_token
 '''''''''''''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/delete_arrays_factory_reset_token.py
+.. literalinclude:: source/examples/FA2.60/delete_arrays_factory_reset_token.py
     :language: python
 
 get_arrays_factory_reset_token
 ''''''''''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_arrays_factory_reset_token.py
+.. literalinclude:: source/examples/FA2.60/get_arrays_factory_reset_token.py
     :language: python
 
 post_arrays_factory_reset_token
 '''''''''''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/post_arrays_factory_reset_token.py
+.. literalinclude:: source/examples/FA2.60/post_arrays_factory_reset_token.py
     :language: python
 
 get_arrays
@@ -13488,7 +13644,19 @@ get_arrays
 get_arrays_ntp_test
 '''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_arrays_ntp_test.py
+.. literalinclude:: source/examples/FA2.60/get_arrays_ntp_test.py
+    :language: python
+
+get_arrays_nvme_config
+''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.60/get_arrays_nvme_config.py
+    :language: python
+
+patch_arrays_nvme_config
+''''''''''''''''''''''''
+
+.. literalinclude:: source/examples/FA2.60/patch_arrays_nvme_config.py
     :language: python
 
 patch_arrays
@@ -13500,13 +13668,13 @@ patch_arrays
 get_arrays_performance_by_link
 ''''''''''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_arrays_performance_by_link.py
+.. literalinclude:: source/examples/FA2.60/get_arrays_performance_by_link.py
     :language: python
 
 get_arrays_performance
 ''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_arrays_performance.py
+.. literalinclude:: source/examples/FA2.60/get_arrays_performance.py
     :language: python
 
 get_arrays_space
@@ -13563,13 +13731,13 @@ delete_buckets
 get_buckets
 '''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_buckets.py
+.. literalinclude:: source/examples/FA2.60/get_buckets.py
     :language: python
 
 patch_buckets
 '''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/patch_buckets.py
+.. literalinclude:: source/examples/FA2.60/patch_buckets.py
     :language: python
 
 get_buckets_performance
@@ -13581,7 +13749,7 @@ get_buckets_performance
 post_buckets
 ''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/post_buckets.py
+.. literalinclude:: source/examples/FA2.60/post_buckets.py
     :language: python
 
 get_buckets_space
@@ -13855,13 +14023,13 @@ patch_directories
 get_directories_performance_by_array
 ''''''''''''''''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_directories_performance_by_array.py
+.. literalinclude:: source/examples/FA2.60/get_directories_performance_by_array.py
     :language: python
 
 get_directories_performance
 '''''''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_directories_performance.py
+.. literalinclude:: source/examples/FA2.60/get_directories_performance.py
     :language: python
 
 delete_directories_policies_antivirus
@@ -14612,7 +14780,7 @@ post_hosts_host_groups
 patch_hosts
 '''''''''''
 
-.. literalinclude:: source/examples/FA2.59/patch_hosts.py
+.. literalinclude:: source/examples/FA2.60/patch_hosts.py
     :language: python
 
 get_hosts_performance_balance
@@ -14871,7 +15039,7 @@ get_network_interfaces
 get_network_interfaces_neighbors
 ''''''''''''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_network_interfaces_neighbors.py
+.. literalinclude:: source/examples/FA2.60/get_network_interfaces_neighbors.py
     :language: python
 
 patch_network_interfaces
@@ -14889,7 +15057,7 @@ get_network_interfaces_performance
 get_network_interfaces_port_details
 '''''''''''''''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_network_interfaces_port_details.py
+.. literalinclude:: source/examples/FA2.60/get_network_interfaces_port_details.py
     :language: python
 
 post_network_interfaces
@@ -15170,13 +15338,13 @@ patch_pods
 get_pods_performance_by_array
 '''''''''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_pods_performance_by_array.py
+.. literalinclude:: source/examples/FA2.60/get_pods_performance_by_array.py
     :language: python
 
 get_pods_performance
 ''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_pods_performance.py
+.. literalinclude:: source/examples/FA2.60/get_pods_performance.py
     :language: python
 
 get_pods_performance_replication_by_array
@@ -16363,7 +16531,7 @@ patch_realms
 get_realms_performance
 ''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_realms_performance.py
+.. literalinclude:: source/examples/FA2.60/get_realms_performance.py
     :language: python
 
 post_realms
@@ -16780,97 +16948,97 @@ The following examples assume that ``client`` is an instantiated ``flasharray.Cl
 get_software_bundle
 '''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_software_bundle.py
+.. literalinclude:: source/examples/FA2.60/get_software_bundle.py
     :language: python
 
 post_software_bundle
 ''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/post_software_bundle.py
+.. literalinclude:: source/examples/FA2.60/post_software_bundle.py
     :language: python
 
 delete_software_check
 '''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/delete_software_check.py
+.. literalinclude:: source/examples/FA2.60/delete_software_check.py
     :language: python
 
 get_software_check
 ''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_software_check.py
+.. literalinclude:: source/examples/FA2.60/get_software_check.py
     :language: python
 
 post_software_check
 '''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/post_software_check.py
+.. literalinclude:: source/examples/FA2.60/post_software_check.py
     :language: python
 
 delete_software
 '''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/delete_software.py
+.. literalinclude:: source/examples/FA2.60/delete_software.py
     :language: python
 
 get_software
 ''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_software.py
+.. literalinclude:: source/examples/FA2.60/get_software.py
     :language: python
 
 get_software_installation_steps
 '''''''''''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_software_installation_steps.py
+.. literalinclude:: source/examples/FA2.60/get_software_installation_steps.py
     :language: python
 
 get_software_installations
 ''''''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_software_installations.py
+.. literalinclude:: source/examples/FA2.60/get_software_installations.py
     :language: python
 
 patch_software_installations
 ''''''''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/patch_software_installations.py
+.. literalinclude:: source/examples/FA2.60/patch_software_installations.py
     :language: python
 
 post_software_installations
 '''''''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/post_software_installations.py
+.. literalinclude:: source/examples/FA2.60/post_software_installations.py
     :language: python
 
 get_software_patches_catalog
 ''''''''''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_software_patches_catalog.py
+.. literalinclude:: source/examples/FA2.60/get_software_patches_catalog.py
     :language: python
 
 get_software_patches
 ''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_software_patches.py
+.. literalinclude:: source/examples/FA2.60/get_software_patches.py
     :language: python
 
 post_software_patches
 '''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/post_software_patches.py
+.. literalinclude:: source/examples/FA2.60/post_software_patches.py
     :language: python
 
 post_software
 '''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/post_software.py
+.. literalinclude:: source/examples/FA2.60/post_software.py
     :language: python
 
 get_software_versions
 '''''''''''''''''''''
 
-.. literalinclude:: source/examples/FA2.59/get_software_versions.py
+.. literalinclude:: source/examples/FA2.60/get_software_versions.py
     :language: python
 
 StorageClassesApi
