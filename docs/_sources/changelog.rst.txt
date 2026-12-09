@@ -6,6 +6,7 @@ A log of changes by version and date.
 ======= ========== =====
 Version Date       Notes
 ======= ========== =====
+1.101.0 12/08/2026 Added FlashArray 2.60 client
 1.100.1 12/04/2026 Restore Pure1 1.6 planning simulation and recommendations (Pure1-1.6.2)
 1.100.0 12/02/2026 Added FlashBlade 2.31 client
 1.99.0  11/11/2026 Added Pure1 1.7 client
