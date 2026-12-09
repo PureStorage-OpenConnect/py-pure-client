@@ -56,5 +56,6 @@ __modules_dict = {
     "2.56": "pypureclient.flasharray.FA_2_56",
     "2.57": "pypureclient.flasharray.FA_2_57",
     "2.58": "pypureclient.flasharray.FA_2_58",
-    "2.59": "pypureclient.flasharray.FA_2_59"
+    "2.59": "pypureclient.flasharray.FA_2_59",
+    "2.60": "pypureclient.flasharray.FA_2_60"
 }

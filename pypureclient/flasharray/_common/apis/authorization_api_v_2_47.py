@@ -587,3 +587,7 @@ class AuthorizationApi:
     api259_logout_post_with_http_info = logout_post_with_http_info
     api259_api_api_version_get_with_http_info = api_api_version_get_with_http_info
     api259_oauth210_token_post_with_http_info = oauth210_token_post_with_http_info
+    api260_login_post_with_http_info = login_post_with_http_info
+    api260_logout_post_with_http_info = logout_post_with_http_info
+    api260_api_api_version_get_with_http_info = api_api_version_get_with_http_info
+    api260_oauth210_token_post_with_http_info = oauth210_token_post_with_http_info

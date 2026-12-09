@@ -690,3 +690,7 @@ class DNSApi:
     api259_dns_get_with_http_info = dns_get_with_http_info
     api259_dns_patch_with_http_info = dns_patch_with_http_info
     api259_dns_post_with_http_info = dns_post_with_http_info
+    api260_dns_delete_with_http_info = dns_delete_with_http_info
+    api260_dns_get_with_http_info = dns_get_with_http_info
+    api260_dns_patch_with_http_info = dns_patch_with_http_info
+    api260_dns_post_with_http_info = dns_post_with_http_info

@@ -666,3 +666,7 @@ class SubnetsApi:
     api259_subnets_get_with_http_info = subnets_get_with_http_info
     api259_subnets_patch_with_http_info = subnets_patch_with_http_info
     api259_subnets_post_with_http_info = subnets_post_with_http_info
+    api260_subnets_delete_with_http_info = subnets_delete_with_http_info
+    api260_subnets_get_with_http_info = subnets_get_with_http_info
+    api260_subnets_patch_with_http_info = subnets_patch_with_http_info
+    api260_subnets_post_with_http_info = subnets_post_with_http_info

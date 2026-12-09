@@ -244,3 +244,4 @@ class SubscriptionAssetsApi:
     api257_subscription_assets_get_with_http_info = subscription_assets_get_with_http_info
     api258_subscription_assets_get_with_http_info = subscription_assets_get_with_http_info
     api259_subscription_assets_get_with_http_info = subscription_assets_get_with_http_info
+    api260_subscription_assets_get_with_http_info = subscription_assets_get_with_http_info

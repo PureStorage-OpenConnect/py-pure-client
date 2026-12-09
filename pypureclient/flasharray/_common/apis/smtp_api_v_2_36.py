@@ -376,3 +376,5 @@ class SMTPApi:
     api258_smtp_servers_patch_with_http_info = smtp_servers_patch_with_http_info
     api259_smtp_servers_get_with_http_info = smtp_servers_get_with_http_info
     api259_smtp_servers_patch_with_http_info = smtp_servers_patch_with_http_info
+    api260_smtp_servers_get_with_http_info = smtp_servers_get_with_http_info
+    api260_smtp_servers_patch_with_http_info = smtp_servers_patch_with_http_info

@@ -819,3 +819,8 @@ class KMIPApi:
     api259_kmip_patch_with_http_info = kmip_patch_with_http_info
     api259_kmip_post_with_http_info = kmip_post_with_http_info
     api259_kmip_test_get_with_http_info = kmip_test_get_with_http_info
+    api260_kmip_delete_with_http_info = kmip_delete_with_http_info
+    api260_kmip_get_with_http_info = kmip_get_with_http_info
+    api260_kmip_patch_with_http_info = kmip_patch_with_http_info
+    api260_kmip_post_with_http_info = kmip_post_with_http_info
+    api260_kmip_test_get_with_http_info = kmip_test_get_with_http_info

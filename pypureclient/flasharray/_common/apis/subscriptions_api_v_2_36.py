@@ -236,3 +236,4 @@ class SubscriptionsApi:
     api257_subscriptions_get_with_http_info = subscriptions_get_with_http_info
     api258_subscriptions_get_with_http_info = subscriptions_get_with_http_info
     api259_subscriptions_get_with_http_info = subscriptions_get_with_http_info
+    api260_subscriptions_get_with_http_info = subscriptions_get_with_http_info

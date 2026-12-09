@@ -376,3 +376,5 @@ class SMISApi:
     api258_smi_s_patch_with_http_info = smi_s_patch_with_http_info
     api259_smi_s_get_with_http_info = smi_s_get_with_http_info
     api259_smi_s_patch_with_http_info = smi_s_patch_with_http_info
+    api260_smi_s_get_with_http_info = smi_s_get_with_http_info
+    api260_smi_s_patch_with_http_info = smi_s_patch_with_http_info

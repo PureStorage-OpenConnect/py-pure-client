@@ -588,3 +588,6 @@ class VchostConnectionsApi:
     api259_vchost_connections_delete_with_http_info = vchost_connections_delete_with_http_info
     api259_vchost_connections_get_with_http_info = vchost_connections_get_with_http_info
     api259_vchost_connections_post_with_http_info = vchost_connections_post_with_http_info
+    api260_vchost_connections_delete_with_http_info = vchost_connections_delete_with_http_info
+    api260_vchost_connections_get_with_http_info = vchost_connections_get_with_http_info
+    api260_vchost_connections_post_with_http_info = vchost_connections_post_with_http_info

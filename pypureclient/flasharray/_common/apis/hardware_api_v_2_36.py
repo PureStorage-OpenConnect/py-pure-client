@@ -392,3 +392,5 @@ class HardwareApi:
     api258_hardware_patch_with_http_info = hardware_patch_with_http_info
     api259_hardware_get_with_http_info = hardware_get_with_http_info
     api259_hardware_patch_with_http_info = hardware_patch_with_http_info
+    api260_hardware_get_with_http_info = hardware_get_with_http_info
+    api260_hardware_patch_with_http_info = hardware_patch_with_http_info
