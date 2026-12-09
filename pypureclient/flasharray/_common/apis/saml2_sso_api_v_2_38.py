@@ -1106,3 +1106,9 @@ class SAML2SSOApi:
     api259_sso_saml2_idps_post_with_http_info = sso_saml2_idps_post_with_http_info
     api259_sso_saml2_idps_test_get_with_http_info = sso_saml2_idps_test_get_with_http_info
     api259_sso_saml2_idps_test_patch_with_http_info = sso_saml2_idps_test_patch_with_http_info
+    api260_sso_saml2_idps_delete_with_http_info = sso_saml2_idps_delete_with_http_info
+    api260_sso_saml2_idps_get_with_http_info = sso_saml2_idps_get_with_http_info
+    api260_sso_saml2_idps_patch_with_http_info = sso_saml2_idps_patch_with_http_info
+    api260_sso_saml2_idps_post_with_http_info = sso_saml2_idps_post_with_http_info
+    api260_sso_saml2_idps_test_get_with_http_info = sso_saml2_idps_test_get_with_http_info
+    api260_sso_saml2_idps_test_patch_with_http_info = sso_saml2_idps_test_patch_with_http_info

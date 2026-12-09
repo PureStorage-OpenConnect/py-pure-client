@@ -263,3 +263,4 @@ class DirectoryQuotasApi:
     api257_directory_quotas_get_with_http_info = directory_quotas_get_with_http_info
     api258_directory_quotas_get_with_http_info = directory_quotas_get_with_http_info
     api259_directory_quotas_get_with_http_info = directory_quotas_get_with_http_info
+    api260_directory_quotas_get_with_http_info = directory_quotas_get_with_http_info

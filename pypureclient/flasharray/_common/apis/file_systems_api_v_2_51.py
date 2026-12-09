@@ -752,3 +752,7 @@ class FileSystemsApi:
     api259_file_systems_get_with_http_info = file_systems_get_with_http_info
     api259_file_systems_patch_with_http_info = file_systems_patch_with_http_info
     api259_file_systems_post_with_http_info = file_systems_post_with_http_info
+    api260_file_systems_delete_with_http_info = file_systems_delete_with_http_info
+    api260_file_systems_get_with_http_info = file_systems_get_with_http_info
+    api260_file_systems_patch_with_http_info = file_systems_patch_with_http_info
+    api260_file_systems_post_with_http_info = file_systems_post_with_http_info

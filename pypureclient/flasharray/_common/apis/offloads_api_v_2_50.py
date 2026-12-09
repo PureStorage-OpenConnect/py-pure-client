@@ -707,3 +707,7 @@ class OffloadsApi:
     api259_offloads_get_with_http_info = offloads_get_with_http_info
     api259_offloads_patch_with_http_info = offloads_patch_with_http_info
     api259_offloads_post_with_http_info = offloads_post_with_http_info
+    api260_offloads_delete_with_http_info = offloads_delete_with_http_info
+    api260_offloads_get_with_http_info = offloads_get_with_http_info
+    api260_offloads_patch_with_http_info = offloads_patch_with_http_info
+    api260_offloads_post_with_http_info = offloads_post_with_http_info

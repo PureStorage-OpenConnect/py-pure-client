@@ -383,3 +383,5 @@ class DrivesApi:
     api258_drives_patch_with_http_info = drives_patch_with_http_info
     api259_drives_get_with_http_info = drives_get_with_http_info
     api259_drives_patch_with_http_info = drives_patch_with_http_info
+    api260_drives_get_with_http_info = drives_get_with_http_info
+    api260_drives_patch_with_http_info = drives_patch_with_http_info

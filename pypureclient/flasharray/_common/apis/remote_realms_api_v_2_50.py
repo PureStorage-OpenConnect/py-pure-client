@@ -487,3 +487,5 @@ class RemoteRealmsApi:
     api258_remote_realms_tags_get_with_http_info = remote_realms_tags_get_with_http_info
     api259_remote_realms_get_with_http_info = remote_realms_get_with_http_info
     api259_remote_realms_tags_get_with_http_info = remote_realms_tags_get_with_http_info
+    api260_remote_realms_get_with_http_info = remote_realms_get_with_http_info
+    api260_remote_realms_tags_get_with_http_info = remote_realms_tags_get_with_http_info

@@ -244,3 +244,4 @@ class SessionsApi:
     api257_sessions_get_with_http_info = sessions_get_with_http_info
     api258_sessions_get_with_http_info = sessions_get_with_http_info
     api259_sessions_get_with_http_info = sessions_get_with_http_info
+    api260_sessions_get_with_http_info = sessions_get_with_http_info

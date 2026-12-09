@@ -529,3 +529,5 @@ class UserGroupQuotasApi:
     api258_directory_user_quotas_get_with_http_info = directory_user_quotas_get_with_http_info
     api259_directory_group_quotas_get_with_http_info = directory_group_quotas_get_with_http_info
     api259_directory_user_quotas_get_with_http_info = directory_user_quotas_get_with_http_info
+    api260_directory_group_quotas_get_with_http_info = directory_group_quotas_get_with_http_info
+    api260_directory_user_quotas_get_with_http_info = directory_user_quotas_get_with_http_info
