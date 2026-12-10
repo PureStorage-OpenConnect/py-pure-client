@@ -1,11 +1,27 @@
+# Creates the GitHub Release for the version in pyproject.toml and starts the
+# RPM and DEB package builds.
+#
+# How it works:
+#   - pyproject.toml is the source of truth. The release PR updates it, and
+#     the merge to master triggers this workflow.
+#   - Idempotent: a push that does not bump the version, or a re-run, is a
+#     no-op. An existing release is never changed.
+#   - No `paths` filter on purpose: GitHub checks only the first 300 changed
+#     files, and release commits are larger than that.
+#   - `push` instead of `pull_request_target`: release PRs come from a fork,
+#     and GitHub blocks `pull_request_target` in public repositories.
+#
+# Retry: run workflow_dispatch on master. If the release exists but a package
+# is missing, run rpm-package.yaml / debian-package.yaml with
+# attach_to_release instead.
 
 name: "Release Automation"
 
 on:
-  pull_request_target:
-    types: [closed]
+  push:
     branches:
       - master
+  workflow_dispatch:
 
 concurrency:
   group: release
@@ -13,11 +29,8 @@ concurrency:
 
 jobs:
   github-release:
-    if: >-
-      github.event.pull_request.merged == true &&
-      startsWith(github.event.pull_request.title, 'Release') &&
-      github.event.pull_request.user.login == 'fa-ui-bot' &&
-      github.event.pull_request.head.repo.owner.login == 'fa-ui-bot'
+    # workflow_dispatch can run on any branch; releases come only from master
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -26,26 +39,10 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          # PR is guaranteed merged (see job `if`), so this commit is on master.
-          # Checking out the merge commit avoids fetching fork PR code, which
-          # actions/checkout v7 refuses in pull_request_target workflows.
-          ref: ${{ github.event.pull_request.merge_commit_sha }}
-          allow-unsafe-pr-checkout: true
 
-      - name: Extract Version from PR Title
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: |
-          set -euo pipefail
-          VERSION=$(echo "$PR_TITLE" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
-          if [ -z "$VERSION" ]; then
-            echo "::error::No semver version found in PR title"
-            exit 1
-          fi
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-
-      - name: Validate Version
+      # Sets $VERSION and outputs.release (true = new version, false = no-op)
+      - name: Read and Validate Version
+        id: version
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -53,6 +50,7 @@ jobs:
           python3 .github/scripts/validate_version.py
 
       - name: Extract Release Notes
+        if: steps.version.outputs.release == 'true'
         run: |
           set -euo pipefail
 
@@ -67,14 +65,21 @@ jobs:
           cat release_notes.md
 
       - name: Create Release
+        if: steps.version.outputs.release == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -euo pipefail
+          # --target pins the tag to the validated commit, not to the branch tip
           gh release create "$VERSION" \
             --title "$VERSION" \
-            --notes-file release_notes.md
+            --notes-file release_notes.md \
+            --target "$GITHUB_SHA"
 
+      # A release made with GITHUB_TOKEN does not fire `release:` triggers,
+      # so the package builds are started explicitly.
       - name: Trigger RPM and DEB packaging
+        if: steps.version.outputs.release == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
